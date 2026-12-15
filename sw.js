@@ -1,5 +1,5 @@
 /* 업무길잡이 서비스 워커: 화면 파일만 저장해 두고, 명단·문의(구글 서버)는 건드리지 않아요. */
-var CACHE = 'sjf-shell-2.2';
+var CACHE = 'sjf-shell-2.3';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png', 'favicon-64.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

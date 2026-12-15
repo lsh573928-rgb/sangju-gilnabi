@@ -1,0 +1,29 @@
+{
+ "name": "상주시 업무길잡이",
+ "short_name": "업무길잡이",
+ "lang": "ko",
+ "description": "업무나 공문 제목으로 상주시 담당부서와 담당자를 찾아요",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f4f5f6",
+ "theme_color": "#256ef4",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

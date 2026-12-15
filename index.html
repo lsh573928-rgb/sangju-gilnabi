@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/png" href="favicon-64.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#256ef4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="업무길잡이"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>상주시 업무길잡이 · 담당부서·담당자 찾기</title>
+<style>body{margin:0;font:15px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f4f5f6;color:#1e2124;letter-spacing:-.2px}
+.intro{max-width:760px;min-width:280px;padding:36px 32px}
+h1{font-size:24px;font-weight:800;margin:10px 0 12px}p{margin:8px 0;color:#33393f}
+.tag{display:inline-block;background:#ecf2fe;color:#0b50d0;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700}
+.box{background:#fff;border:1px solid #e1e4e8;border-radius:14px;padding:14px 18px;margin:16px 0}
+.box b{color:#256ef4}.box li{margin:4px 0}
+button.open{margin-top:8px;padding:10px 20px;border:0;border-radius:8px;background:#256ef4;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+@media (max-width:1000px){.intro{max-width:none}}#sjf-panel .rg select{border:1px solid #dfe3e8;border-radius:8px;padding:5px 8px;font-size:12.5px;background:#fff}#sjf-panel .rg em{font-style:normal;font-size:12px;color:#94a3b8;flex-basis:100%}#sjf-panel .tools .tip{font-size:12px;color:#94a3b8;line-height:1.5}#sjf-panel .bk,.bk{margin-top:6px;font-size:12.5px;color:#475569;line-height:1.6}#sjf-panel .fb{margin-top:12px;padding:9px 12px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;font-size:13px;color:#7c2d12;line-height:1.6}#sjf-panel .fb button{border:1px solid #fdba74;background:#fff;border-radius:8px;padding:3px 9px;font-size:12.5px;color:#9a3412;cursor:pointer;margin:0 4px}#sjf-panel .fbm{font-weight:600;user-select:all}#sjf-panel .fb a{color:#2563eb;font-weight:600;text-decoration:none}.area{margin-top:8px;padding:9px 11px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;font-size:13px;color:#1e3a8a}.area .ah{font-weight:600;margin-bottom:4px;line-height:1.5}.area ul{list-style:none;margin:0;padding:0}.area li{padding:3px 0;border-top:1px dashed #cbd5e1;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}.area li span{color:#475569;flex:1 1 160px}.area li.here{font-weight:700;color:#1d4ed8}.area li.here span{color:#1d4ed8}#sjf-panel .ser{display:flex;gap:6px;margin:12px 0 0;font-size:13px;color:#64748b;align-items:center;flex-wrap:wrap}#sjf-panel .ser span{flex:none;font-weight:600}#sjf-panel .ser button{flex:none;border:0;background:#eef2f7;color:#334155;border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer}#sjf-panel .ser button.on{background:#2563eb;color:#fff}.dinfo{margin-top:8px;padding:8px 10px;border-radius:8px;background:#f1f5f9;color:#334155;font-size:13px;line-height:1.5}.dinfo b{color:#0f172a}#sjf-panel .mode{position:relative;display:flex;background:#eef2f7;border-radius:14px;padding:4px;margin:16px 0 14px}#sjf-panel .mode:before{content:;position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:#fff;border-radius:11px;box-shadow:0 1px 4px rgba(15,23,42,.12);transition:transform .22s ease}#sjf-panel .mode.m2:before{transform:translateX(100%)}#sjf-panel .mode button{position:relative;flex:1;border:0;background:transparent;padding:10px 8px;font-size:15px;font-weight:700;color:#64748b;cursor:pointer;transition:color .2s}#sjf-panel .mode button.on{color:#1d4ed8}#sjf-panel .hot[hidden]{display:none}#sjf-panel .hot span{color:#e11d48;font-weight:600}#sjf-panel .sl{font-weight:700;color:#475569}#sjf-panel .stat{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:#64748b}#sjf-panel .stat[hidden]{display:none}#sjf-panel .sv{background:#fff;border:1px solid #e8edf3;border-radius:999px;padding:5px 12px}#sjf-panel .sv b{color:#0f172a;margin-left:3px}#sjf-panel .like{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid #fecdd3;background:#fff;color:#e11d48;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;transition:all .15s}#sjf-panel .like svg{width:16px;height:16px;fill:none;stroke:#e11d48;stroke-width:2}#sjf-panel .like.on{background:#fff1f2}#sjf-panel .like.on svg{fill:#e11d48}#sjf-panel .like:active{transform:scale(.94)}#sjf-panel .dir{animation:sjfIn .25s ease}@keyframes sjfIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}#sjf-panel .dbox{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #dbe3ee;border-radius:16px;padding:0 10px 0 14px;box-shadow:0 4px 18px rgba(15,23,42,.06);transition:border-color .2s,box-shadow .2s}#sjf-panel .dbox:focus-within{border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.12)}#sjf-panel .dbox svg{width:19px;height:19px;flex:none;fill:none;stroke:#94a3b8;stroke-width:2.2;stroke-linecap:round}#sjf-panel .dbox input{flex:1;min-width:0;border:0;outline:none;padding:14px 0;font-size:16px;background:transparent;color:#0f172a}#sjf-panel .dbox input::-webkit-search-cancel-button{display:none}#sjf-panel .dx{display:none;border:0;background:#e2e8f0;color:#475569;width:24px;height:24px;border-radius:50%;font-size:15px;line-height:1;cursor:pointer}#sjf-panel .dir.typing .dx{display:block}#sjf-panel .dmsg{font-size:12.5px;color:#94a3b8;margin:10px 4px 4px}#sjf-panel .dsec{margin-top:16px}#sjf-panel .dst,#sjf-panel .rt{font-size:12.5px;font-weight:700;color:#64748b;letter-spacing:.02em;margin:0 4px 8px}#sjf-panel .dst i,#sjf-panel .rt i{font-style:normal;color:#94a3b8;font-weight:600}#sjf-panel .dgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}#sjf-panel .dc{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #e8edf3;background:#fff;border-radius:11px;padding:9px 11px;font-size:13.5px;color:#1e293b;cursor:pointer;text-align:left;transition:all .15s}#sjf-panel .dc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sjf-panel .dc i{font-style:normal;font-size:11.5px;color:#94a3b8;flex:none}#sjf-panel .dc:hover{border-color:#93c5fd;background:#f8fbff;transform:translateY(-1px)}#sjf-panel .rgrp{margin-top:16px}#sjf-panel .dres ul{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #e8edf3;border-radius:14px;overflow:hidden}#sjf-panel .pr{display:flex;gap:12px;align-items:flex-start;padding:12px 12px 12px 14px;border-top:1px solid #f1f5f9;cursor:pointer;transition:background .15s}#sjf-panel .pr:first-child{border-top:0}#sjf-panel .pr:hover{background:#f8fafc}#sjf-panel .av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:hsl(var(--h),55%,35%);background:hsl(var(--h),70%,93%)}#sjf-panel .pm{flex:1;min-width:0}#sjf-panel .pn{display:flex;align-items:center;gap:6px}#sjf-panel .pn b{font-size:15.5px;color:#0f172a}#sjf-panel .pp{font-size:11.5px;font-weight:600;color:#1d4ed8;background:#eff6ff;border-radius:6px;padding:1px 6px}#sjf-panel .ps{font-size:12.5px;color:#64748b;margin-top:2px}#sjf-panel .pd{border:0;background:none;padding:0;color:#334155;font-weight:600;font-size:12.5px;cursor:pointer}#sjf-panel .pd:hover{color:#2563eb;text-decoration:underline}#sjf-panel .pu{font-size:13px;color:#475569;margin-top:4px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}#sjf-panel .pr.open .pu{-webkit-line-clamp:unset;display:block}#sjf-panel mark{background:#fef08a;color:inherit;border-radius:3px;padding:0 1px}#sjf-panel .call{flex:none;align-self:center;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ecfdf5;transition:background .15s}#sjf-panel .call svg{width:18px;height:18px;fill:#059669}#sjf-panel .call:hover{background:#d1fae5}#sjf-panel .dhead{position:relative;margin:16px 0 4px;padding:16px 18px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#1d4ed8,#0ea5e9)}#sjf-panel .dhead .back{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:8px;padding:4px 10px;font-size:12.5px;cursor:pointer}#sjf-panel .dn{font-size:21px;font-weight:800;margin-top:10px}#sjf-panel .dmeta{font-size:13px;opacity:.85;margin-top:2px}#sjf-panel .tm{margin-top:14px}#sjf-panel .th{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700;color:#1e293b;margin:0 4px 7px}#sjf-panel .th i{font-style:normal;font-weight:600;font-size:12px;color:#94a3b8}#sjf-panel .dnote{font-size:12px;color:#94a3b8;margin:12px 4px}#sjf-panel .empty{margin-top:22px;text-align:center;color:#64748b;font-size:14px;line-height:1.7;padding:26px 10px;background:#fff;border:1px dashed #dbe3ee;border-radius:14px}</style><style>#sjf-panel .x{display:none!important}</style></head>
+<body><div class="intro"><span class="tag">상주시 실·과·사업소·읍면동</span><h1>업무 담당부서·담당자 찾기</h1>
+<p>궁금한 업무나 받은 공문 제목을 적으면, 정리해 둔 상주시 직원 목록에서 담당부서와 담당자, 그 공문을 받는 읍면동 담당자를 보여 줘요.</p>
+<p>본청 실·과와 보건소·농업기술센터·사업소 42곳, 읍면동 24곳 1451명의 담당업무를 상주시 직원검색 조직도에서 2026. 12. 14.에 받아 정리했어요. 공문 제목은 물론 "포트홀 신고는 어디?", "강아지를 잃어버렸어요"처럼 물어봐도 비슷한 말로 짐작해서 찾아요. 읍면동 담당 탭에는 그 공문을 읍면동에서 받는 사람이 나오고, "화서면 배수로"처럼 읍면동 이름을 넣으면 그곳 담당자가 먼저 나와요. 인사이동이 있으면 바뀌니, 중요한 공문은 직원검색에서 한 번 더 확인해 주세요. 이 페이지는 비공개이고, 명단은 공개 저장소에 넣지 않았어요.</p>
+<p style="color:#58616a;font-size:13px">만든 사람 이수현 · 상주시 토목직 · 토목AX(@civil__ax)</p>
+<button class="open" onclick="sjfOpenPanel(sjfRealEngine())">화면 다시 열기</button></div>
+<script>
+var SJF_SYMBOL='data:image/png;base64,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';
+
+/* 담당자 찾기 — 화면·단어 추출·점수 (엔진과 무관한 공통부) */
+var SJF_VERSION='2.0';
+
+var SJF_PLACES = ['함창읍','사벌국면','중동면','낙동면','청리면','공성면','외남면','내서면','모동면','모서면','화동면','화서면','화북면','외서면','은척면','공검면','이안면','화남면','남원동','북문동','계림동','동문동','동성동','신흥동'];
+
+var SJF_STOP = ['요청','협조','제출','보고','알림','통보','안내','계획','결과','관련','및','건','회신','시행','추진','검토','의견','조회','자료','통지','등','대한','따른','위한','변경','승인','신청','처리','지급','청구','결의','지출','협의','개최','실시','현황','조사','송부','공고','고시','요구','재요청','촉구','확인','문의','회의','교육','점검','일반','기타','제출요청','협조요청','알림요청','관련자료','추진계획','계획서','결과보고','시달','전달','붙임','참고','안내문','수정','재송부','재제출','기한','연장','제출기한','년도','상반기','하반기','분기','월분','정기','수시','공문','문서','상주시','상주','우리','해당','각종','추가','최종','기본','세부','관련하여','관하여','대하여','의뢰','통보서','명단','목록','서류','양식','준공계','착수계','착공계','준공','착수','착공','신청서','수립','고장','민원','국비','도비','시비','예산','동절기','하절기','설계변경','정산','제출서류','보완','반려','심사','허가신청','민원회신','질의','답변','건의','건의사항','처리결과','통보결과'];
+
+var SJF_SUFFIX = ['정비공사','설계용역','공사','용역','사업','설계','정비','보수','개설','확포장','설치','계획','관리','지원','조성','개선','준공','착공','신청','점검','현황','교체','복구'];
+
+/* 정말 뜻 없는 말: 다른 단어가 하나도 없을 때도 검색하지 않는다 */
+var SJF_FILLER = ['요청','협조','제출','보고','알림','통보','안내','결과','관련','및','건','회신','시행','추진','검토','의견','조회','자료','통지','등','대한','따른','위한','변경','처리','실시','현황','송부','요구','재요청','촉구','확인','문의','일반','기타','시달','전달','붙임','참고','수정','재송부','재제출','기한','연장','년도','공문','문서','상주시','상주','우리','해당','각종','추가','최종','기본','세부','의뢰','명단','목록','서류','양식','보완','질의','답변'];
+
+var SJF_PARTICLE = /(에서는|에서|에게|에는|을|를)$/;
+
+function sjfEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+/* 문서 제목 한 줄 → {place, dept, words} */
+function sjfExtract(line){
+  var t = ' ' + line + ' ';
+  t = t.replace(/\d{2,4}\s*년도?/g,' ').replace(/\d+\s*(월|일|분기|차|회|건|호|번지|m|km|㎡|원)/g,' ');
+  t = t.replace(/[\[\]\(\)「」『』<>〈〉《》"'“”‘’·,.:;\/~\-_+=!?|#&*%@^`{}…ㆍ○●◎□■△▲※]/g,' ');
+  t = t.replace(/(^|\s)\d+(?=\s|$)/g,' ');
+  var raw = t.split(/\s+/).filter(Boolean);
+  var place = null, dept = null, words = [];
+  function push(w){ if(w.length>=2 && SJF_STOP.indexOf(w)<0 && words.indexOf(w)<0) words.push(w); }
+  raw.forEach(function(w){
+    if(w.length>2) w = w.replace(SJF_PARTICLE,'');
+    for(var i=0;i<SJF_PLACES.length;i++){
+      var P=SJF_PLACES[i], short=P.slice(0,-1);
+      if(w.indexOf(P)>=0 || (short.length>=2 && w===short)){
+        if(!place) place=P;
+        w = w.replace(P,'').replace(short,'');
+        if(w.length<2) return;
+      }
+    }
+    if(/^[가-힣]{2,8}(과|실|담당관|사업소|센터|보건소|원)$/.test(w) && !/(효과|결과|성과|사과|통과)$/.test(w)){ if(!dept) dept=w; return; }
+    if(SJF_STOP.indexOf(w)>=0) return;
+    var core = w, guard=0;
+    while(guard++<4){
+      var cut=false;
+      for(var j=0;j<SJF_SUFFIX.length;j++){
+        var s=SJF_SUFFIX[j];
+        if(core.length>s.length+1 && core.slice(-s.length)===s){ core=core.slice(0,-s.length); cut=true; break; }
+      }
+      if(!cut) break;
+    }
+    if(core!==w && core.length>=2){ if(SJF_SUFFIX.indexOf(core)<0) push(core); }
+    else if(SJF_SUFFIX.indexOf(w)<0) push(w);
+  });
+  // '예산', '교육'처럼 행정 업무 단어 하나만 적은 경우: 일반어 목록에 있어도 검색한다
+  if(!words.length){
+    raw.forEach(function(w){ if(w.length>2) w=w.replace(SJF_PARTICLE,'');
+      if(w.length>=2 && SJF_FILLER.indexOf(w)<0 && SJF_PLACES.indexOf(w)<0 && words.indexOf(w)<0) words.push(w); });
+  }
+  // 너무 흔한 일반어만 남은 경우 대비: 앞쪽 4개까지만
+  words = words.slice(0,4);
+  return {place:place, dept:dept, words:words};
+}
+
+/* 후보 점수 매기기 */
+function sjfScore(plan, hits, myDept){
+  var people = {};
+  function get(p){ if(!people[p.key]) people[p.key]={p:p,score:0,why:[]}; return people[p.key]; }
+  plan.words.forEach(function(w){
+    var hw=hits[w]||[], f=hw.length<=5?1.5:(hw.length<=15?1:0.5);
+    hw.forEach(function(p){ var c=get(p); c.score += Math.round((2 + Math.min(w.length,5))*f); c.why.push(w); });
+  });
+  var areaKey = plan.place || plan.dept;
+  var anyWordHit = Object.keys(people).length>0;
+  if(areaKey){
+    (hits['@'+areaKey]||[]).forEach(function(p){
+      var inArea = p.dept.indexOf(areaKey)>=0;
+      if(anyWordHit && !people[p.key]) return; // 업무 단어가 맞은 사람이 있으면 지역만 맞은 사람은 뺌
+      var c=get(p);
+      c.score += inArea ? 3 : 1;
+      c.why.push(inArea ? areaKey+' 소속' : '업무에 '+areaKey);
+    });
+  }
+  var list = Object.keys(people).map(function(k){return people[k];});
+  list.forEach(function(c){
+    if(myDept && c.p.dept.indexOf(myDept)>=0){ c.score+=2; c.why.push('우선 부서'); }
+    if(plan.dept && c.p.dept.indexOf(plan.dept)>=0 && c.why.indexOf(plan.dept+' 소속')<0){ c.score+=3; c.why.push(plan.dept+' 소속'); }
+  });
+  list.sort(function(a,b){ return b.score-a.score || a.p.name.localeCompare(b.p.name); });
+  return list;
+}
+
+function sjfRescoreWithDuty(cands, plan){
+  cands.forEach(function(c){
+    if(!c.duty) return;
+    plan.words.forEach(function(w){
+      if(c.duty.indexOf(w)>=0 && c.why.indexOf(w)<0){ c.score += 2; c.why.push(w); }
+    });
+  });
+  cands.sort(function(a,b){ return b.score-a.score; });
+}
+
+function sjfHighlight(text, words){
+  var h = sjfEsc(text);
+  words.forEach(function(w){ if(!w) return; h = h.split(sjfEsc(w)).join('<mark>'+sjfEsc(w)+'</mark>'); });
+  return h;
+}
+
+/* 소속이 읍면동이면 그 이름, 아니면 null */
+function sjfPlaceOf(dept){
+  for(var i=0;i<SJF_PLACES.length;i++){ if(String(dept).indexOf(SJF_PLACES[i])>=0) return SJF_PLACES[i]; }
+  return null;
+}
+function sjfHasWordHit(c, plan){ return c.why.some(function(w){ return plan.words.indexOf(w)>=0; }); }
+
+/* 부서 이름을 국 / 과 / 팀으로 나눈다. 예) "건설도시국 건설과 도로팀" */
+function sjfDeptParts(dept){
+  var t=String(dept||'').trim().split(/\s+/), team='', guk='';
+  if(t.length>1 && /팀$/.test(t[t.length-1])) team=t.pop();
+  if(t.length>1 && /국$/.test(t[0])) guk=t.shift();
+  return {guk:guk, main:t.join(' '), team:team};
+}
+var SJF_CREDIT='만든 사람 이수현 · 상주시 토목직 · 토목AX(@civil__ax)';
+/* 만든 사람 홈페이지(axhyeon.com) QR */
+var SJF_QR='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><rect width="29" height="29" fill="#fff"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM26 15h1v1h-1zM3 16h1v1h-1zM8 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM26 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM2 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM22 21h1v1h-1zM26 21h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1z" fill="#1e2124"/></svg>';
+/* 행정직이 자주 찾는 업무 (자주 쓰는 순으로 짐작해 배열) */
+var SJF_EXAMPLES=['배수로 정비','포트홀 신고','가로등 고장','쓰레기 불법투기','불법주차 단속','공사 계약','건축허가','예방접종','상수도 누수','화서면 배수로'];
+
+/* 실제 직원 목록 엔진: 엑셀에서 복사해 붙여 넣은 목록을 이 브라우저 안에서만 쓴다(서버로 보내지 않음). */
+function sjfParseStaff(text){
+  var lines=String(text||'').replace(/\r/g,'').split('\n').filter(function(l){ return l.trim(); });
+  if(!lines.length) return [];
+  var sep=lines[0].indexOf('\t')>=0?'\t':',';
+  var rows=lines.map(function(l){ return l.split(sep).map(function(c){ return c.replace(/^"|"$/g,'').trim(); }); });
+  var H=rows[0].join('|'), col={};
+  if(/이름|성명/.test(H)){
+    rows[0].forEach(function(h,i){
+      if(/담당업무|업무|사무분장/.test(h)) col.duty=i;
+      else if(/^팀|팀명|담당$/.test(h)) col.team=i;
+      else if(/부서|소속|실과/.test(h)) col.dept=i;
+      else if(/직위|직급|직책/.test(h)) col.pos=i;
+      else if(/이름|성명/.test(h)) col.name=i;
+      else if(/전화|연락처|내선|번호/.test(h)) col.tel=i;
+    });
+    rows=rows.slice(1);
+  } else {
+    var n=rows[0].length;
+    col = n>=6?{dept:0,team:1,pos:2,name:3,tel:4,duty:5} : n===5?{dept:0,pos:1,name:2,tel:3,duty:4} : {dept:0,name:1,tel:2,duty:3};
+  }
+  function g(r,k){ return col[k]!=null && r[col[k]]!=null ? r[col[k]] : ''; }
+  return rows.map(function(r){
+    var dept=g(r,'dept'), team=g(r,'team');
+    if(team && dept.indexOf(team)<0) dept=dept+' '+(/팀$/.test(team)?team:team+'팀');
+    return {dept:dept, pos:g(r,'pos'), name:g(r,'name'), tel:g(r,'tel'), _duty:g(r,'duty'), key:dept+'|'+g(r,'name')};
+  }).filter(function(p){ return p.name && p.dept; });
+}
+function sjfLocalEngine(list){
+  return {
+    label:'내 직원 목록 · '+list.length+'명',
+    foot:'붙여 넣은 직원 목록은 이 브라우저 안에서만 쓰고 어디에도 보내지 않아요.',
+    local:true,
+    search: async function(q){ return list.filter(function(p){ return (p.dept+' '+p.pos+' '+p.name+' '+p.tel+' '+p._duty).indexOf(q)>=0; }); },
+    detail: async function(p){ return p._duty; },
+    diag: function(){ return {version:SJF_VERSION, local:list.length}; }
+  };
+}
+
+/* 화면: 검색창 하나 → 담당부서 → 누르면 담당자, 읍면동 탭 */
+function sjfOpenPanel(engine){
+  var old=document.getElementById('sjf-panel');
+  if(old){ old.style.display='block'; return; }
+  var css=
+  '#sjf-panel{--p:#256ef4;--pd:#0b50d0;--pl:#ecf2fe;--bg:#f4f5f6;--ln:#e1e4e8;--tx:#1e2124;--sub:#58616a;--mut:#8a949e;position:fixed;inset:0;z-index:2147483646;background:var(--bg);color:var(--tx);overflow:auto;font:15px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.2px;text-align:left}'+
+  '#sjf-panel *{box-sizing:border-box;font-family:inherit}'+
+  '#sjf-panel .wrap{max-width:760px;margin:0 auto;padding:28px 20px 40px}'+
+  '#sjf-panel .x{position:fixed;top:12px;right:14px;border:0;background:#fff;width:40px;height:40px;border-radius:50%;font-size:22px;color:var(--sub);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}'+
+  '#sjf-panel .brand{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub);font-weight:600}'+
+  '#sjf-panel .mark{width:44px;height:31px;flex:none;background:url('+SJF_SYMBOL+') center/contain no-repeat}'+
+  '#sjf-panel h1{font-size:28px;font-weight:800;margin:18px 0 6px;line-height:1.3}#sjf-panel h1 span{color:var(--p)}'+
+  '#sjf-panel .lead{color:var(--sub);margin:0 0 18px}'+
+  '#sjf-panel .box{display:flex;gap:8px;background:#fff;border:2px solid var(--p);border-radius:16px;padding:8px 8px 8px 16px;box-shadow:0 6px 20px rgba(37,110,244,.12)}'+
+  '#sjf-panel textarea{flex:1;border:0;outline:none;resize:none;font-size:16px;line-height:1.5;padding:8px 0;min-height:44px;background:transparent;color:var(--tx)}'+
+  '#sjf-panel .go{border:0;background:var(--p);color:#fff;border-radius:12px;padding:0 22px;font-size:15px;font-weight:700;cursor:pointer;min-width:84px}#sjf-panel .go:hover{background:var(--pd)}#sjf-panel .go:disabled{opacity:.5}'+
+  '#sjf-panel .ex{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px;font-size:13px;color:var(--mut);align-items:center}'+
+  '#sjf-panel .ex button{border:1px solid var(--ln);background:#fff;color:var(--sub);border-radius:999px;padding:3px 12px;font-size:13px;cursor:pointer}#sjf-panel .ex button:hover{border-color:var(--p);color:var(--p)}'+
+  '#sjf-panel .msg{font-size:13px;color:var(--sub);min-height:20px;margin:8px 2px}'+
+  '#sjf-panel .card{background:#fff;border:1px solid var(--ln);border-radius:16px;margin:12px 0;overflow:hidden}'+
+  '#sjf-panel .q{padding:16px 20px 4px;font-weight:700;font-size:15.5px}'+
+  '#sjf-panel .kw{padding:0 20px 10px;font-size:12px;color:var(--mut)}'+
+  '#sjf-panel .tabs{display:flex;border-bottom:1px solid var(--ln);padding:0 12px}'+
+  '#sjf-panel .tab{border:0;background:none;padding:10px 10px 9px;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}'+
+  '#sjf-panel .tab.on{color:var(--p);border-bottom-color:var(--p)}#sjf-panel .tab b{font-weight:700}'+
+  '#sjf-panel .pane{padding:16px 20px 18px}'+
+  '#sjf-panel .dept{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--ln);background:#fff;border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left}'+
+  '#sjf-panel .dept:hover,#sjf-panel .dept.on{border-color:var(--p);background:var(--pl)}'+
+  '#sjf-panel .dept .t{flex:1}#sjf-panel .dept small{display:block;font-size:12px;color:var(--mut)}#sjf-panel .dept b{font-size:18px;font-weight:800}#sjf-panel .dept em{font-style:normal;font-size:16px;font-weight:700;color:var(--p);margin-left:6px}'+
+  '#sjf-panel .dept .go2{font-size:13px;color:var(--p);font-weight:700;white-space:nowrap}'+
+  '#sjf-panel .person{margin-top:10px;background:var(--bg);border-radius:12px;padding:12px 16px;font-size:14px;display:none}'+
+  '#sjf-panel .person .nm{font-size:16px;font-weight:800}#sjf-panel .person .pos{color:var(--sub);font-size:13px;margin-left:4px}'+
+  '#sjf-panel .tel{color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}#sjf-panel a.tel{color:var(--p);text-decoration:none;font-weight:600}'+
+  '#sjf-panel .duty{margin-top:6px;color:#33393f;font-size:13.5px}'+
+  '#sjf-panel .why{margin-top:4px;font-size:11.5px;color:var(--mut)}'+
+  '#sjf-panel mark{background:#fff0b3;color:inherit;padding:0 1px;border-radius:2px}'+
+  '#sjf-panel .alt{margin-top:10px;font-size:13px}#sjf-panel .alt summary{cursor:pointer;color:var(--sub)}#sjf-panel .alt li{margin:3px 0}'+
+  '#sjf-panel .rk1{display:inline-block;margin-right:6px;vertical-align:2px;font-size:11px;font-weight:700;color:#fff;background:#256ef4;border-radius:10px;padding:1px 8px;margin-bottom:4px}'+
+  '#sjf-panel .ranks{margin-top:12px;border-top:1px solid #e3e7ec;padding-top:10px}#sjf-panel .ranks .rh{font-size:12px;color:var(--sub);margin-bottom:6px}'+
+  '#sjf-panel .ranks ol{list-style:none;margin:0;padding:0}#sjf-panel .ranks li{background:#fff;border:1px solid #e6eaef;border-radius:10px;padding:8px 10px;margin:6px 0}'+
+  '#sjf-panel .ranks .rt{font-size:13px}#sjf-panel .ranks .rt i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#e8eefb;color:#256ef4;font-size:11px;font-weight:700;margin-right:6px}'+
+  '#sjf-panel .ranks .rt small{color:var(--mut)}#sjf-panel .ranks .rd{margin-top:4px;font-size:12.5px;color:#33393f}#sjf-panel .ranks .lb{font-size:11px;color:#1a7f5a;font-weight:700;margin-right:2px}'+
+  '#sjf-panel .ranks .tg{margin-left:6px;font-size:10.5px;font-weight:700;border-radius:8px;padding:1px 6px;background:#eef0f3;color:#5b646e;vertical-align:1px}#sjf-panel .ranks .tg.on{background:#e3f5ec;color:#1a7f5a}#sjf-panel .ranks .tg.ov{background:#fff3df;color:#9a5b00}#sjf-panel .ranks .rr{margin-top:2px;font-size:11.5px;color:var(--mut)}#sjf-panel .ranks .ro{margin-top:4px;font-size:11.5px;color:#9a5b00}'+
+  '#sjf-panel .note{font-size:13.5px;color:var(--sub);margin:0 0 10px}'+
+  '#sjf-panel .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}'+
+  '#sjf-panel .chip{border:1px solid var(--ln);background:#fff;border-radius:10px;padding:7px 10px;text-align:left;cursor:pointer;line-height:1.3}'+
+  '#sjf-panel .chip:hover{border-color:var(--p)}#sjf-panel .chip.on{border-color:var(--p);background:var(--pl)}#sjf-panel .chip.here{box-shadow:inset 0 0 0 1.5px var(--p)}'+
+  '#sjf-panel .chip i{display:block;font-style:normal;font-size:11.5px;color:var(--mut)}#sjf-panel .chip b{font-size:14px}'+
+  '#sjf-panel .pick{margin-top:8px;display:none}'+
+  '#sjf-panel .none{font-size:13.5px;color:var(--mut)}#sjf-panel .err{color:#d1242f;font-size:13px;padding:14px 20px}'+
+  '#sjf-panel .tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:18px;font-size:12.5px;color:var(--mut)}'+
+  '#sjf-panel .tools button{border:1px solid var(--ln);background:#fff;border-radius:8px;padding:5px 10px;font-size:12.5px;color:var(--sub);cursor:pointer}#sjf-panel .tools button:disabled{opacity:.45;cursor:default}'+
+  '#sjf-panel .tools input{border:1px solid var(--ln);border-radius:8px;padding:5px 8px;width:110px;font-size:12.5px}'+
+  '#sjf-panel .src{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:#fff3cd;color:#8a5a00;margin-left:auto}#sjf-panel .src.real{background:#e6f4ea;color:#1e7b3a}'+
+  '#sjf-panel .load{display:none;background:#fff;border:1px dashed #c6cbd1;border-radius:14px;padding:14px 16px;margin-top:12px;font-size:13px;color:var(--sub)}#sjf-panel .load textarea{width:100%;height:120px;border:1px solid var(--ln);border-radius:8px;padding:8px;font-size:12.5px;margin:8px 0;resize:vertical;font-family:ui-monospace,Menlo,monospace}#sjf-panel .load .row2{display:flex;gap:6px;flex-wrap:wrap}#sjf-panel .load button{border:1px solid var(--ln);background:#fff;border-radius:8px;padding:6px 12px;font-size:12.5px;cursor:pointer}#sjf-panel .load button.ok{background:var(--p);border-color:var(--p);color:#fff;font-weight:700}'+
+  '#sjf-panel .ft{margin-top:22px;padding-top:14px;border-top:1px solid var(--ln);font-size:12px;color:var(--mut);line-height:1.7;display:flex;gap:14px;align-items:center}#sjf-panel .ft b{color:var(--sub)}'+
+  '#sjf-panel .qr{flex:none;width:84px;height:84px;border:1px solid var(--ln);border-radius:10px;padding:4px;background:#fff}#sjf-panel .qr svg{width:100%;height:100%;display:block}#sjf-panel .ft a{color:var(--p);text-decoration:none;font-weight:600}'+
+  '@media (max-width:560px){#sjf-panel h1{font-size:23px}#sjf-panel .wrap{padding:22px 14px 32px}#sjf-panel .go{padding:0 14px;min-width:64px}}';
+  var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+  var el=document.createElement('div'); el.id='sjf-panel';
+  var savedDept=''; try{ savedDept=localStorage.getItem('sjf-mydept')||''; }catch(e){}
+  el.innerHTML=
+    '<button class="x" title="닫기">×</button><div class="wrap">'+
+    '<div class="brand"><span class="mark" role="img" aria-label="상주시 심볼"></span>상주시 업무길잡이<span class="src"></span></div>'+
+    '<h1>업무 <span>담당부서</span>·담당자 찾기</h1>'+
+    '<p class="lead">궁금한 업무나 받은 공문 제목을 적어 주세요. 여러 건은 줄을 바꿔 적으면 돼요.</p>'+
+    sjfStatHtml()+'<div class="mode"><button class="on" data-m="job">업무로 찾기</button><button data-m="dir">이름·부서로 찾기</button></div>'+'<div class="box"><textarea rows="1" placeholder="예) 배수로 정비공사 준공계 제출"></textarea><button class="go">찾기</button></div>'+
+    sjfSerHtml()+'<div class="ser rg"><span>우리 지역</span><select class="my"><option value="">고르지 않음</option><option>함창읍</option><option>사벌국면</option><option>중동면</option><option>낙동면</option><option>청리면</option><option>공성면</option><option>외남면</option><option>내서면</option><option>모동면</option><option>모서면</option><option>화동면</option><option>화서면</option><option>화북면</option><option>외서면</option><option>은척면</option><option>공검면</option><option>이안면</option><option>화남면</option><option>남원동</option><option>북문동</option><option>계림동</option><option>동문동</option><option>동성동</option><option>신흥동</option></select><em>지역을 나눠 맡는 업무(상수도 누수, 건축허가 등)에서 이 지역 담당이 1순위로 나와요</em></div><div class="ex">'+sjfExHtml()+'</div>'+
+    '<div class="fb"><b>담당이 틀렸거나 바뀌었나요?</b> 만든 사람 이수현에게 알려 주시면 고쳐요. <button class="fbc">메일로 고칠 점 보내기</button> <span class="fbm"></span> · <a href="https://axhyeon.com" target="_blank" rel="noopener">axhyeon.com</a></div>'+'<div class="msg"></div><div class="out"></div>'+sjfDirHtml()+
+    '<div class="tools"><button class="cp" disabled>결과 표로 복사</button><span class="tip">여러 건을 줄 바꿔 찾은 뒤 누르면 엑셀·한글에 붙일 표로 복사돼요.</span></div>'+
+
+    (engine.allowLocal?'<div class="load"><b>실제 상주시 직원 목록으로 쓰기</b><br>엑셀에서 <b>부서 · 팀 · 직위 · 이름 · 전화 · 담당업무</b> 열을 제목 줄과 함께 복사해 아래에 붙여 넣으세요. 목록은 이 브라우저에만 남고 어디로도 보내지 않아요.<textarea placeholder="부서\t팀\t직위\t이름\t전화\t담당업무"></textarea><div class="row2"><button class="ok">이 목록으로 찾기</button><button class="clr">붙인 목록 지우기</button><span class="lm"></span></div></div>':'')+
+    '<div class="ft"><div class="qr" title="axhyeon.com">'+SJF_QR+'</div><div><b>'+sjfEsc(SJF_CREDIT)+'</b><br>찍으면 만든 사람 홈페이지로 가요 · <a href="https://axhyeon.com" target="_blank" rel="noopener">axhyeon.com</a><br><span class="fl"></span></div></div></div>';
+  document.body.appendChild(el);
+  var ta=el.querySelector('textarea'), out=el.querySelector('.out'), msg=el.querySelector('.msg');
+  var go=el.querySelector('.go'), copyB=el.querySelector('.cp'), my=el.querySelector('.my');
+  var lastRows=[];
+  var src=el.querySelector('.src'), fl=el.querySelector('.fl');
+  var setEngine=function(e){ engine=e; src.textContent=e.local?'직원 '+e.label.replace(/^.*· /,'')+(typeof SJF_APP_BASE!=='undefined'&&SJF_APP_BASE?' · '+SJF_APP_BASE.replace(/^\d{4}\. /,'')+' 기준':''):(e.real?'상주시 직원검색 실시간':'데모 · 가상 직원'); src.className='src'+(e.local||e.real?' real':''); fl.textContent=e.label+' · v'+SJF_VERSION+' · '+e.foot; };
+  var demoEngine=engine;
+  setEngine(engine);
+  if(engine.allowLocal){
+    var box=el.querySelector('.load'), lta=box.querySelector('textarea'), lm=box.querySelector('.lm');
+    var saved=''; try{ saved=localStorage.getItem('sjf-local-staff')||''; }catch(e){}
+    if(saved){ var L0=sjfParseStaff(saved); if(L0.length) setEngine(sjfLocalEngine(L0)); }
+    el.querySelector('.ld').onclick=function(){ box.style.display=box.style.display==='block'?'none':'block'; if(box.style.display==='block') lta.focus(); };
+    box.querySelector('.ok').onclick=function(){ var L=sjfParseStaff(lta.value); if(!L.length){ lm.textContent='읽을 수 있는 줄이 없어요. 이름 열이 있는지 봐 주세요.'; return; }
+      try{ localStorage.setItem('sjf-local-staff', lta.value); }catch(e){}
+      setEngine(sjfLocalEngine(L)); lta.value=''; box.style.display='none'; msg.textContent='직원 '+L.length+'명을 넣었어요. 이제 이 목록에서 찾아요.'; ta.focus(); };
+    box.querySelector('.clr').onclick=function(){ try{ localStorage.removeItem('sjf-local-staff'); }catch(e){} setEngine(demoEngine); lta.value=''; box.style.display='none'; msg.textContent='붙여 넣은 목록을 지우고 기본 행정부서 목록으로 돌아왔어요.'; };
+  }
+  var fit=function(){ ta.style.height='auto'; ta.style.height=Math.min(ta.scrollHeight,180)+'px'; };
+  ta.addEventListener('input',fit);
+  ta.addEventListener('keydown',function(ev){ if(ev.key==='Enter' && !ev.shiftKey && !ev.isComposing){ ev.preventDefault(); go.click(); } });
+  el.querySelector('.x').onclick=function(){ el.style.display='none'; };
+  sjfSerBind(el);
+  sjfDirBind(el);
+  sjfStatBind(el);
+  el.querySelector('.ex').addEventListener('click',function(ev){ if(ev.target.tagName==='BUTTON'){ ta.value=ev.target.textContent; fit(); go.click(); } });
+  if(savedDept && PLx.indexOf(savedDept)>=0) my.value=savedDept;
+  my.onchange=function(){ try{ localStorage.setItem('sjf-mydept',my.value); }catch(e){} if(ta.value.trim()) go.click(); else msg.textContent=my.value?my.value+'을 우리 지역으로 정했어요.':'우리 지역을 지웠어요.'; };
+  el.querySelector('.fb .fbc').onclick=function(){
+    var r=lastRows[lastRows.length-1];
+    var t='[업무길잡이 고칠 점]\n찾은 말: '+(r?r.title:(ta.value.trim()||'(적어 주세요)'))+'\n나온 담당: '+(r?(r.dept+' '+r.name):'(없음)')+'\n맞는 담당이나 고칠 점: ';
+    sjfCopy(t); location.href='mailto:?subject='+encodeURIComponent('[업무길잡이] 고칠 점'+(r?' · '+r.title:''))+'&body='+encodeURIComponent(t);
+    msg.textContent='메일 창을 열었어요. 안 열리면 위 주소로 보내 주세요. 양식은 복사해 뒀어요.'; };
+  copyB.onclick=function(){
+    var lines=['업무\t담당부서\t담당자\t직위\t전화\t담당업무\t읍면동 담당'];
+    lastRows.forEach(function(r){ lines.push([r.title,r.dept,r.name,r.pos,r.tel,r.duty,r.places].map(function(x){return String(x||'').replace(/\s+/g,' ');}).join('\t')); });
+    sjfCopy(lines.join('\n')); msg.textContent='표로 복사했어요. 엑셀이나 한글에 붙여 넣으면 돼요.';
+  };
+  go.onclick=function(){
+    var items=ta.value.split(/\n/).map(function(s){return s.trim();}).filter(Boolean);
+    if(!items.length){ msg.textContent='찾을 업무를 적어 주세요.'; ta.focus(); return; }
+    fit(); var myDept=''; try{ localStorage.setItem('sjf-mydept',my.value); }catch(e){}
+    go.disabled=true; copyB.disabled=true; out.innerHTML=''; lastRows.length=0;
+    var t0=Date.now();
+    sjfRunAll(engine, items, myDept, out, msg, lastRows).then(function(){
+      msg.textContent=items.length+'건 찾았어요';
+    }).catch(function(e){ msg.textContent='오류: '+e.message; }).then(function(){ go.disabled=false; copyB.disabled=!lastRows.length; });
+  };
+  ta.focus();
+}
+
+function sjfCopy(text){
+  function fallback(){ var a=document.createElement('textarea'); a.value=text; a.style.position='fixed'; a.style.left='-9999px'; document.body.appendChild(a); a.select(); try{document.execCommand('copy');}catch(e){} a.remove(); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).catch(fallback); } else fallback();
+}
+
+async function sjfRunAll(engine, items, myDept, out, msg, lastRows){
+  for(var i=0;i<items.length;i++){
+    var title=items[i];
+    msg.textContent=(items.length>1?(i+1)+' / '+items.length+' ':'')+'찾는 중…';
+    var card=document.createElement('div'); card.className='card';
+    card.innerHTML='<div class="q">'+sjfEsc(title)+'</div><div class="kw">찾는 중…</div>';
+    out.appendChild(card);
+    try{ await sjfRunOne(engine, title, myDept, card, lastRows); }
+    catch(e){ card.querySelector('.kw').outerHTML='<div class="err">조회하지 못했어요: '+sjfEsc(e.message)+' 아래 "진단 복사"를 눌러 보내 주시면 고칠게요.</div>'; }
+  }
+}
+
+function sjfTel(t){ t=String(t||''); var d=t.replace(/[^0-9]/g,''); return d.length>=9?'<a class="tel" href="tel:'+d+'">'+sjfEsc(t)+'</a>':'<span class="tel">'+sjfEsc(t)+'</span>'; }
+function sjfPersonHtml(c, plan){
+  var p=c.p;
+  return '<span class="nm">'+sjfEsc(p.name)+'</span>'+(p.pos?'<span class="pos">'+sjfEsc(p.pos)+'</span>':'')+' · '+sjfTel(p.tel)+
+    '<div class="duty">'+(c.duty!=null?sjfHighlight(String(c.duty).slice(0,260), plan.words):'담당업무 불러오는 중…')+'</div>';
+}
+
+// ── 2~5순위: 담당업무와 검색어에 걸리는 부분, 1순위와 겹치는 업무 ──
+var SJF_GEN=['허가','관리','업무','사업','지원','추진','운영','협의','설치','유지','보수','전반','총괄','서무','회계','예산','계획','수립','시행','점검','단속','부과','징수','민원','처리','등록','신고','시설','시설물','안전관리','유지관리','유지보수','업무추진','관련','기타','일반','보조','사항','관한','관리업무','지원사업','홍보','교육','조사','평가','협조'];
+function sjfSegs(d){
+  return String(d||'').split(/[,，\/\n○※]|\s및\s/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length>=2; })
+    .map(function(x){ return {t:x, k:x.replace(/\([^)]*\)|[^가-힣A-Za-z0-9]/g,'')}; }).filter(function(x){ return x.k.length>=2; });
+}
+function sjfToks(d){
+  var out=[]; (String(d||'').replace(/\([^)]*\)/g,' ').match(/[가-힣A-Za-z0-9]{2,}/g)||[]).forEach(function(t){
+    t=t.replace(/(에관한|에관해|에대한|관련|등|의|에|및)$/,''); if(t.length>=2 && SJF_GEN.indexOf(t)<0 && out.indexOf(t)<0) out.push(t); });
+  return out;
+}
+function sjfOverlap(dutyA, dutyB){
+  var A=sjfToks(dutyA), B=sjfToks(dutyB), out=[];
+  A.forEach(function(a){ B.forEach(function(b){
+    var inside=function(x,y){ return x.length>=4 ? y.indexOf(x)>=0 : (x.length>=3 && y.slice(-x.length)===x); };
+    var w=a===b?a:inside(b,a)?b:inside(a,b)?a:'';
+    if(!w || SJF_GEN.indexOf(w)>=0 || /^(업무|관리|사업|지원|추진|운영|허가|시설)+$/.test(w)) return;
+    if(out.indexOf(w)<0 && !out.some(function(o){ return o.indexOf(w)>=0 || w.indexOf(o)>=0; })) out.push(w);
+  }); });
+  return out.slice(0,3);
+}
+var SJF_WCOUNT={};
+function sjfWordWeight(w){
+  if(typeof SJF_CUR_LIST==='undefined' || !SJF_CUR_LIST) return 1;
+  if(SJF_WCOUNT[w]==null){ var n=0; SJF_CUR_LIST.forEach(function(q){ if(String(q._duty||'').indexOf(w)>=0) n++; }); SJF_WCOUNT[w]=n; }
+  var n=SJF_WCOUNT[w], f=n<=30?1:n<=80?0.4:0.15;
+  if(/^(부과|징수|지급|신청|협의|허가|신고|단속|감면|대책|예방|지원|조성|보수|사용|휴관|피해|파손|고장|정비|점검|개선|설치|접수|발급|납부|제출|민원|요금|관리|운영|사업)$/.test(w)) f=Math.min(f,0.3);
+  return f;
+}
+function sjfRankList(hq, plan){
+  if(!hq.length) return [];
+  var top=hq[0], topD=String(top.duty||top.p._duty||''), seen={}, pool=[];
+  seen[top.p.key||top.p.name+top.p.tel]=1;
+  var add=function(c){ var k=c.p.key||c.p.name+c.p.tel; if(seen[k]) return; seen[k]=1; pool.push(c); };
+  hq.slice(1).forEach(add);
+  if(typeof SJF_CUR_LIST!=='undefined' && SJF_CUR_LIST && top.p._grp) SJF_CUR_LIST.forEach(function(q){
+    if(q._grp===top.p._grp && q!==top.p && !/(과장|소장|국장|센터장|실장)$/.test(q.pos||'')) add({p:q, score:0, why:[]}); });
+  pool.forEach(function(c){
+    var duty=String(c.duty||c.p._duty||'');
+    c._hit=plan.words.reduce(function(t,w){ return t+(duty.indexOf(w)>=0?sjfWordWeight(w):0); },0);
+    c._ov=sjfOverlap(duty, topD);
+    c._team=!!(top.p._grp && c.p._grp===top.p._grp);
+    c._dept=c.p.dept===top.p.dept;
+    c._rk=c._hit*100+c._ov.length*25+(c._team?8:0)+(c._dept?4:0)+Math.min(c.score||0,40)/10;
+  });
+  pool=pool.filter(function(c){ return c._hit>=0.9 || c._ov.length || c._dept || c._team; });
+  pool.sort(function(a,b){ return b._rk-a._rk; });
+  return pool.slice(0,4);
+}
+function sjfRankHtml(hq, plan){
+  var list=sjfRankList(hq, plan); if(!list.length) return '';
+  var top=hq[0];
+  return list.map(function(c,i){
+    var d=sjfDeptParts(c.p.dept), duty=String(c.duty||c.p._duty||'');
+    var segs=sjfSegs(duty), hit=[], rest=[];
+    segs.forEach(function(s){ (plan.words.some(function(w){ return s.t.indexOf(w)>=0; })?hit:rest).push(s.t); });
+    var tag=c._hit>=0.9?'<span class="tg on">검색어 걸림</span>':c._ov.length?'<span class="tg ov">1순위와 겹침</span>':c._team?'<span class="tg">같은 팀</span>':'<span class="tg">같은 부서</span>';
+    var restT=rest.join(', ');
+    var body=hit.length
+      ? '<div class="rd"><span class="lb">걸리는 업무</span> '+sjfHighlight(hit.join(', '), plan.words)+'</div>'+(restT?'<div class="rr">그 밖에 '+sjfEsc(restT.slice(0,110))+(restT.length>110?'…':'')+'</div>':'')
+      : '<div class="rd"><span class="lb">담당업무</span> '+(duty?sjfEsc(duty.slice(0,150))+(duty.length>150?'…':''):'(적힌 담당업무 없음)')+'</div>';
+    return '<li><div class="rt"><i>'+(i+2)+'</i>'+sjfEsc(d.main+(d.team?' '+d.team:''))+' · <b>'+sjfEsc(c.p.name)+'</b>'+(c.p.pos?' <small>'+sjfEsc(c.p.pos)+'</small>':'')+' '+sjfTel(c.p.tel)+tag+'</div>'+body+
+      (c._ov.length?'<div class="ro">1순위 '+sjfEsc(top.p.name)+'와 겹치는 일 · '+c._ov.map(function(w){ return '<b>'+sjfEsc(w)+'</b>'; }).join(', ')+'</div>':'')+'</li>';
+  }).join('');
+}
+
+async function sjfRunOne(engine, title, myDept, card, lastRows){
+  var plan=sjfExtract(title);
+  var hits={};
+  for(var i=0;i<plan.words.length;i++){
+    var w=plan.words[i], r=(await engine.search(w)).slice();
+    if(!r.length && w.length>=5){ // 띄어쓰기 차이 대비: 앞 4글자·뒤 4글자로 한 번 더
+      var seen={}, alt=[w.slice(0,4), w.slice(-4)];
+      for(var a=0;a<alt.length;a++){ if(alt[a]===w || SJF_STOP.indexOf(alt[a])>=0) continue;
+        (await engine.search(alt[a])).forEach(function(p){ if(!seen[p.key]){ seen[p.key]=1; r.push(p); } }); }
+    }
+    hits[w]=r;
+  }
+  var area=plan.place||plan.dept;
+  if(area){ hits['@'+area]=await engine.search(area); }
+  var kw=card.querySelector('.kw');
+  kw.textContent=plan.words.length?'찾은 단어: '+plan.words.map(function(w){ return w+' '+(hits[w]||[]).length+'명'; }).join(', '):'업무 단어를 못 뽑았어요. 배수로, 가로등처럼 업무 이름을 넣어 보세요.';
+  var cands=sjfScore(plan, hits, myDept);
+  // 담당업무를 이미 아는 목록(데모·붙여 넣은 목록)은 원래 문장의 단어가 담당업무에 더 많이 든 사람을 앞으로 (예: 공사 계약 → 공사계약 담당)
+  var rawT=(title.match(/[가-힣A-Za-z]{2,}/g)||[]).filter(function(w){ return SJF_FILLER.indexOf(w)<0 && SJF_PLACES.indexOf(w)<0; });
+  if(rawT.length>1){ cands.forEach(function(c){ var d=c.p._duty||''; rawT.forEach(function(w,i){ if(d.indexOf(w)>=0) c.score+=2; if(i && d.indexOf(rawT[i-1]+w)>=0) c.score+=3; }); });
+    cands.sort(function(a,b){ return b.score-a.score; }); }
+  if(!cands.length){ card.insertAdjacentHTML('beforeend','<div class="pane none">맞는 담당자가 없어요. 더 짧은 업무 단어로 다시 찾아 보세요.</div>'); return; }
+
+  /* 본청·사업소 담당: 1위 후보 (상위 2명은 담당업무까지 보고 다시 점수) */
+  var hq=cands.filter(function(c){ return !sjfPlaceOf(c.p.dept); });
+  var N=Math.min(2,hq.length);
+  for(var j=0;j<N;j++){ try{ hq[j].duty=await engine.detail(hq[j].p); }catch(e){ hq[j].duty='(담당업무를 못 불러왔어요: '+e.message+')'; } }
+  if(N){ var top=hq.slice(0,N); sjfRescoreWithDuty(top, plan); hq=top.concat(hq.slice(N)); }
+
+  /* 읍면동 담당: 업무 단어가 맞은 사람 중 읍면동마다 1명 */
+  var by={};
+  cands.forEach(function(c){ var pl=sjfPlaceOf(c.p.dept); if(pl && !by[pl] && (sjfHasWordHit(c,plan) || pl===plan.place)) by[pl]=c; });
+  var order=SJF_PLACES.filter(function(pl){ return by[pl]; });
+  if(plan.place && by[plan.place]) order=[plan.place].concat(order.filter(function(x){return x!==plan.place;}));
+
+  var tabs=document.createElement('div'); tabs.className='tabs';
+  tabs.innerHTML='<button class="tab on" data-t="hq">담당부서</button><button class="tab" data-t="up">읍면동 담당 <b>'+order.length+'</b>곳</button>';
+  var paneHq=document.createElement('div'); paneHq.className='pane';
+  var paneUp=document.createElement('div'); paneUp.className='pane'; paneUp.style.display='none';
+  card.appendChild(tabs); card.appendChild(paneHq); card.appendChild(paneUp);
+  tabs.addEventListener('click',function(ev){ var t=ev.target.closest('.tab'); if(!t) return;
+    tabs.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('on', x===t); });
+    paneHq.style.display=t.getAttribute('data-t')==='hq'?'block':'none'; paneUp.style.display=t.getAttribute('data-t')==='up'?'block':'none'; });
+
+  if(hq.length){
+    var b=hq[0], dp=sjfDeptParts(b.p.dept);
+    var others=sjfRankHtml(hq, plan);
+    paneHq.innerHTML='<button class="dept"><span class="t">'+(dp.guk?'<small>'+sjfEsc(dp.guk)+'</small>':'')+'<b>'+sjfEsc(dp.main)+'</b>'+(dp.team?'<em>'+sjfEsc(dp.team)+'</em>':'')+'</span><span class="go2">담당자 보기 ›</span></button>'+
+      '<div class="person"><div class="rk1">1순위</div>'+sjfPersonHtml(b,plan)+'<div class="why">이 담당자를 고른 까닭: '+sjfEsc(b.why.join(', '))+'</div>'+
+      (others?'<div class="ranks"><div class="rh">2~'+(others.split('<li>').length)+'순위 · 같은 일에 걸린 사람과 하는 일</div><ol>'+others+'</ol></div>':'')+'</div>';
+    var db=paneHq.querySelector('.dept'), pv=paneHq.querySelector('.person');
+    db.onclick=function(){ var open=pv.style.display!=='block'; pv.style.display=open?'block':'none'; db.classList.toggle('on',open); db.querySelector('.go2').textContent=open?'접기 ‹':'담당자 보기 ›'; };
+  } else paneHq.innerHTML='<div class="none">본청·사업소에서 맞는 부서를 못 찾았어요. 읍면동 담당 탭을 봐 주세요.</div>';
+
+  if(order.length){
+    paneUp.innerHTML='<p class="note">이 업무 공문은 읍면동에서 아래 담당자가 받아요. 이름을 누르면 전화와 담당업무가 나와요.</p><div class="grid">'+
+      order.map(function(pl){ var c=by[pl]; return '<button class="chip'+(pl===plan.place?' here':'')+'" data-pl="'+sjfEsc(pl)+'"><i>'+sjfEsc(pl)+'</i><b>'+sjfEsc(c.p.name)+'</b></button>'; }).join('')+
+      '</div><div class="pick person"></div>';
+    var pick=paneUp.querySelector('.pick');
+    paneUp.querySelector('.grid').addEventListener('click', function(ev){ var t=ev.target.closest('.chip'); if(!t) return;
+      paneUp.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on', x===t); });
+      var pl=t.getAttribute('data-pl'), c=by[pl];
+      var paint=function(){ pick.innerHTML='<small style="color:#8a949e">'+sjfEsc(pl)+'</small><br>'+sjfPersonHtml(c,plan); };
+      pick.style.display='block'; paint();
+      if(c.duty==null) engine.detail(c.p).then(function(d){ c.duty=d; paint(); }).catch(function(e){ c.duty='(못 불러왔어요: '+e.message+')'; paint(); });
+    });
+    if(!hq.length || (plan.place && !plan._defaultPlace && !plan._areaHit && by[plan.place])){ tabs.querySelector('[data-t=up]').click(); var c0=paneUp.querySelector('.chip.here'); if(c0) c0.click(); }
+  } else paneUp.innerHTML='<div class="none">이 업무를 맡은 읍면동 담당자는 검색되지 않았어요.</div>';
+
+  var best=hq[0]||cands[0];
+  lastRows.push({title:title, dept:best.p.dept, pos:best.p.pos, name:best.p.name, tel:best.p.tel, duty:best.duty||'',
+    places:order.map(function(pl){ return pl.replace(/(읍|면|동)$/,'')+' '+by[pl].p.name; }).join(', ')});
+}
+
+/* 데모 엔진: 가상 직원 데이터(실존 인물·실제 연락처 아님)로 같은 화면을 보여 준다. */
+function sjfDemoEngine(){
+  var S=[
+    ['건설도시국 건설과 도로팀','팀장','가도윤','054-000-1101','도로팀 총괄, 도로 유지관리 업무 총괄'],
+    ['건설도시국 건설과 도로팀','','나서준','054-000-1102','시도·농어촌도로 유지보수, 포트홀 정비, 도로 제설 총괄, 제설장비 관리'],
+    ['건설도시국 건설과 도로팀','','다하린','054-000-1103','도로점용허가, 도로굴착 복구, 도로대장 관리'],
+    ['건설도시국 건설과 농업기반팀','','라시우','054-000-1104','배수개선사업, 농촌용수개발사업, 용배수로 및 농로정비사업, 저수지 및 양배수장 설치'],
+    ['건설도시국 건설과 건설행정팀','','마예린','054-000-1105','소규모 주민숙원사업(읍면 배정), 마을안길 포장, 세천 정비'],
+    ['건설도시국 건설과 하천팀','','바지호','054-000-1106','하천 유지관리, 하천점용허가, 소하천 정비사업, 골재채취'],
+    ['건설도시국 농촌개발과 농촌활력팀','','사은서','054-000-1201','농촌중심지활성화사업, 기초생활거점 조성, 농촌협약'],
+    ['건설도시국 농촌개발과 농촌기반팀','','아준혁','054-000-1202','농업기반시설 관리, 농로 확포장, 용수로 정비, 화서면·화동면 농업기반 담당'],
+    ['건설도시국 도시과 도시계획팀','','자민서','054-000-1301','도시계획시설 결정, 도시관리계획 변경, 지구단위계획'],
+    ['건설도시국 도시과 개발행위팀','','차유나','054-000-1302','개발행위허가, 토지형질변경, 공작물 설치 허가'],
+    ['건설도시국 교통에너지과 에너지팀','','카태윤','054-000-1401','가로등·보안등 설치 및 유지관리, 도로조명'],
+    ['건설도시국 교통에너지과 교통행정팀','','타하은','054-000-1402','교통안전시설, 반사경·과속방지턱 설치, 어린이보호구역'],
+    ['안전재난실 재난예방팀','','파성민','054-000-1501','자연재해위험개선지구 정비사업, 재해예방사업, 급경사지 관리'],
+    ['안전재난실 재난대응팀','','하지안','054-000-1502','재난대응, 제설대책 총괄, 재해구호'],
+    ['상수도사업소 급수팀','','고은찬','054-000-1601','상수도 관로 매설, 급수공사, 누수 복구'],
+    ['하수도사업소 하수시설팀','','노서윤','054-000-1701','하수관로 정비, 우수관로·배수펌프장 관리, 마을하수도'],
+    ['화서면','면장','도민재','054-000-2101','화서면 총괄'],
+    ['화서면','팀장','류가은','054-000-2102','산업팀 총괄'],
+    ['화서면','','모시현','054-000-2103','건설업무 총괄, 소규모 주민숙원사업, 농로·배수로 정비, 마을안길 포장, 도로 제설'],
+    ['화서면','','봉하랑','054-000-2104','농업기반시설 유지관리, 저수지·소류지 관리, 용배수로 준설'],
+    ['화서면','','서도경','054-000-2105','산림, 산불예방, 임도 관리'],
+    ['화서면','','윤채원','054-000-2106','민원, 가족관계등록, 인감'],
+    ['화동면','','장우진','054-000-2201','건설업무 총괄, 농로·배수로 정비, 세천 정비, 도로 제설'],
+    ['화동면','','전소율','054-000-2202','농업기반시설 관리, 농업용수 공급'],
+    ['함창읍','','조하준','054-000-2301','도로·하천 유지관리, 건설업무, 배수로 정비'],
+    ['함창읍','','최예나','054-000-2302','도시계획, 개발행위 협의, 건축 민원'],
+    ['외남면','','한도윤','054-000-2401','건설업무, 농촌개발, 농로 포장'],
+    ['모서면','','홍서아','054-000-2501','건설업무, 소규모 숙원사업, 도로 제설'],
+    ['동문동','','구민호','054-000-2601','교통에너지, 가로등·보안등 민원'],
+    ['사벌국면','','강다온','054-000-2701','건설업무 총괄, 농로·배수로 정비, 소규모 주민숙원사업, 도로 제설'],
+    ['중동면','','김루아','054-000-2711','건설업무, 하천·세천 정비, 배수로 준설, 도로 제설'],
+    ['낙동면','','남궁현','054-000-2721','건설업무 총괄, 마을안길 포장, 농로 포장, 배수로 정비'],
+    ['청리면','','노을빈','054-000-2731','건설업무, 소규모 주민숙원사업, 세천 정비, 가로등 민원'],
+    ['공성면','','문지율','054-000-2741','건설업무 총괄, 농업기반시설 관리, 배수로 정비, 도로 제설'],
+    ['내서면','','박시온','054-000-2751','건설업무, 농로·배수로 정비, 저수지 관리'],
+    ['모동면','','방채아','054-000-2761','건설업무 총괄, 마을안길 포장, 세천 정비, 도로 제설'],
+    ['화북면','','성하율','054-000-2771','건설업무, 산림·임도, 농로 포장, 도로 제설'],
+    ['외서면','','송이준','054-000-2781','건설업무 총괄, 소규모 주민숙원사업, 배수로 정비'],
+    ['은척면','','신아름','054-000-2791','건설업무, 농로·배수로 정비, 도로 제설'],
+    ['공검면','','안태오','054-000-2801','건설업무 총괄, 농업기반시설 관리, 마을안길 포장'],
+    ['이안면','','엄소이','054-000-2811','건설업무, 세천 정비, 배수로 준설, 소규모 주민숙원사업'],
+    ['화남면','','오건우','054-000-2821','건설업무 총괄, 농로 포장, 도로 제설'],
+    ['남원동','','우다인','054-000-2831','도로·하천 유지관리, 가로등·보안등 민원, 제설'],
+    ['북문동','','유정훈','054-000-2841','도로·하천 유지관리, 배수로 정비, 제설'],
+    ['계림동','','이서하','054-000-2851','도로 유지관리, 가로등·보안등 민원, 제설'],
+    ['동성동','','임재윤','054-000-2861','도로·하천 유지관리, 가로등 민원, 제설'],
+    ['신흥동','','정나래','054-000-2871','도로 유지관리, 배수로 정비, 제설'],
+    ['기획예산실 예산팀','','남주원','054-000-0101','본예산 편성, 추경, 주민숙원사업 예산 배정'],
+    ['행정복지국 총무과 인사팀','','명지후','054-000-0201','인사, 사무분장, 정보통신 협조'],
+    ['행정복지국 회계과 계약관리팀','','변서진','054-000-0301','계약관리, 1인견적 수의계약, 공사 계약심사'],
+    ['기획예산실 기획팀','','공다빈','054-000-0102','시정 주요업무계획, 시의회 업무보고·의회 자료 총괄, 시책 평가'],
+    ['기획예산실 예산팀','','금나윤','054-000-0103','예산 편성 지침, 세출예산 편성, 예산 전용·이용'],
+    ['행정복지국 총무과 복무팀','','길태경','054-000-0202','복무 관리, 출장 여비, 당직, 시간외근무'],
+    ['행정복지국 회계과 계약관리팀','','단우솔','054-000-0302','물품 구매 계약, 조달 구매, 물품 관리'],
+    ['행정복지국 자치행정과 자치팀','','민채윤','054-000-0501','민간단체 보조금 관리, 보조금 정산, 이장 관리'],
+    ['행정복지국 민원과 민원팀','','배서율','054-000-0601','민원 처리 총괄, 민원 사무 편람, 고충 민원'],
+    ['홍보담당관 언론팀','','설하진','054-000-0701','보도자료 배포, 언론 대응, 시정 홍보'],
+    ['정보통신과 정보보안팀','','염도하','054-000-0801','개인정보 보호, 정보보안, 정보통신 장비'],
+    ['감사실 감사팀','','육지원','054-000-0901','자체감사, 감사 자료 제출, 공직감찰'],
+    ['화서면','','진소담','054-000-2107','행정팀 서무, 예산 편성, 복무, 보조금 정산, 의회 자료'],
+    ['화동면','','차은호','054-000-2203','서무, 예산, 출장 여비, 보조금 정산'],
+    ['함창읍','','추가온','054-000-2303','총무, 예산 편성, 민원 처리, 의회 자료'],
+    ['동문동','','탁서아','054-000-2602','행정, 보조금, 민원 처리, 복무'],
+    ['보건소 보건위생과 위생팀','','석유빈','054-000-0401','식품위생, 공중위생업소 관리']
+  ].map(function(a){ return {dept:a[0],pos:a[1],name:a[2],tel:a[3],key:a[0]+'|'+a[2],_duty:a[4]}; });
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+  return {
+    label:'데모 · 가상 직원 데이터',
+    allowLocal:true,
+    foot:'데모판이에요. 이름·전화·담당업무는 모두 지어낸 가상 자료예요. 실제 조회판은 상주시 직원검색 페이지에서 북마크로 실행해요.',
+    search: async function(q){ await sleep(120); return S.filter(function(p){ return (p.dept+' '+p.pos+' '+p.name+' '+p.tel+' '+p._duty).indexOf(q)>=0; }); },
+    detail: async function(p){ await sleep(150); return p._duty; },
+    diag: function(){ return {version:SJF_VERSION, demo:true}; }
+  };
+}
+
+var SJF_CUR_LIST=null;
+/* ===== 실과소 업무 분석 + 비슷한 말 짐작 (비공개 페이지 전용 덧붙임) ===== */
+/* 부서마다 하는 일 (2026. 12. 14. 직원검색 담당업무를 읽고 정리) */
+var SJF_DEPT_INFO={
+ '총무과':'인사·조직, 공무직, 당직·청사방호, 의전·비서, 기록물, 읍면동 행정 지원, 국제·국내교류',
+ '회계과':'지출·결산, 공사·용역·물품 계약과 입찰, 급여, 공유재산, 청사 시설 관리',
+ '세정과':'지방세(취득세·재산세·자동차세·주민세 등) 부과·징수, 체납, 세외수입, 고향사랑기부제',
+ '기획예산실':'시정 기획, 예산 편성·전용, 공약, 공모사업, 성과관리, 법제·의회 대응, 홈페이지·정보통계',
+ '공보감사실':'보도자료·언론, 시정홍보, SNS·영상, 감사(자체·일상), 고충민원·옴부즈맨',
+ '의회사무국':'의회 회의·위원회 운영, 조례 심사, 행정사무감사, 의원 의정활동 지원, 의회 홍보',
+ '인구정책실':'인구 정책, 지방소멸대응기금, 결혼·다자녀 지원, 전입 지원, 외국인 계절근로자, 귀농귀촌·청년',
+ '안전재난실':'재난 대응·재해예방, 민방위, 시민안전보험, 중대재해 예방, 승강기·시설물 안전, CCTV 관제',
+ '문화예술과':'문화예술 행사·단체, 문화회관, 국가유산(문화재) 보호·보수, 문화산업, 종교·향교',
+ '관광진흥과':'관광 정책·개발, 축제(대표축제·페스티벌), 관광 홍보·마케팅, 관광지·캠핑장 등 관광시설 운영',
+ '새마을체육과':'체육시설·체육센터 운영, 체육대회·스포츠마케팅, 생활체육, 새마을·바르게살기 단체, 마을회관',
+ '사회복지과':'기초생활보장(생계급여)·의료급여, 통합조사, 긴급복지·사례관리, 고독사 예방, 보훈·현충 행사',
+ '아이여성행복과':'어린이집·보육, 아동수당·부모급여, 아동보호·아동학대, 드림스타트, 청소년, 여성·다문화 가족',
+ '노인장애인복지과':'노인복지·경로당, 기초연금, 노인일자리, 장애인 복지, 장사(화장·추모공원), 통합돌봄',
+ '경제산업국':'경제산업국 업무 총괄',
+ '투자경제과':'기업유치·투자, 산업단지·농공단지 분양, 공장설립, 소상공인·전통시장, 지역경제, 한방산업단지',
+ '환경관리과':'생활쓰레기 수거·재활용·청소차, 대기·폐수·소음·악취 관리, 미세먼지, 전기차·탄소중립, 유해야생동물',
+ '농업정책과':'농정 기획, 농어민수당·공익직불, 비료·농약 지원, 친환경농업, 공공비축미, 과수·채소 시설 지원, 농지',
+ '스마트농업과':'스마트팜 혁신밸리, 청년농 보육·창업, 임대형 스마트팜 운영',
+ '축산과':'축산 정책, 가축 방역(구제역 등), 축사·가축분뇨, 사료·조사료, 유기동물, 학교우유급식, 내수면 어업',
+ '유통마케팅과':'농산물 유통·APC, 명실상주 브랜드, 수출, 원산지 단속, 로컬푸드·먹거리, 농식품바우처',
+ '산림녹지과':'산림사업·숲가꾸기, 산불·산사태·재선충병 예방, 산지전용, 가로수·도시숲, 휴양림, 곶감',
+ '건설도시국':'건설도시국 업무 총괄',
+ '건설과':'국도·지방도·농어촌도로 개설과 유지보수, 도로점용·굴착, 교량, 용배수로·농로·저수지, 하천·소하천',
+ '도시과':'도시계획·용도지역, 도시개발·도시계획도로, 도시재생, 공원, 가로등·보안등, 옥외광고물·노점상',
+ '농촌개발과':'주민숙원사업(읍면동별), 세천 정비, 농촌공간·중심지 활성화, 마을만들기, 공공시설 건립',
+ '교통에너지과':'버스·택시, 불법주정차 단속, 주차장, 신호등·교통안전시설, 자동차 등록·과태료, 에너지·전기사업 허가',
+ '건축과':'건축허가·신고, 가설건축물, 위반건축물·이행강제금, 건축물대장, 공동주택·빈집, 농촌주택개량',
+ '행복민원과':'여권·주민등록·가족관계·인감 민원, 개발행위·농지전용 허가, 지적·공시지가, 부동산, 도로명주소',
+ '보건소':'보건소 업무 총괄',
+ '보건소 보건위생과':'식품위생·영업신고, 공중위생, 의료기관, 보건지소 진료, 예방접종, 방문보건',
+ '보건소 건강증진과':'건강증진·금연·비만, 정신건강·자살예방, 치매, 모자보건(출산·산모·난임), 영양플러스',
+ '보건소 질병관리과':'감염병 관리·방역소독, 결핵, 예방접종·백신, 검진, 방문건강관리, 진료·제증명',
+ '농업기술센터':'농업기술센터 업무 총괄',
+ '농업기술센터 농촌지원과':'농기계 임대·수리, 농업인 교육·농업대학, 청년·후계농, 생활자원, 센터 행정',
+ '농업기술센터 기술보급과':'벼·밭작물·과수·채소 재배기술 지도, 병해충 진단·방제, 종자',
+ '농업기술센터 미래농업과':'토양검정·농산물 안전성 분석, 미생물, 스마트팜 실증, 향토음식·가공지원',
+ '상수도사업소':'상수도 급수공사·누수·출수불량, 수도요금, 수질검사, 정수장·관망, 마을급수시설',
+ '하수도사업소':'하수관로·하수처리시설, 하수도요금, 배수설비 신고, 개인하수·가축분뇨·분뇨, 지하수, 공중화장실',
+ '평생학습원':'평생학습 프로그램·축제, 시립도서관, 문해교육, 주산교실',
+ '상주박물관':'박물관 전시·유물·학술, 매장문화재, 자전거박물관, 대관',
+ '국제승마장관리사업소':'국제승마장 운영, 승마 교육·체험, 말산업, 승마대회'
+};
+
+/* 비슷한 말: 사람들이 쓰는 말 → 담당업무에 실제로 적힌 말 */
+var SJF_SYN={
+ '보도블럭':['인도','도로정비팀'],'보도블록':['인도','도로정비팀'],'인도블럭':['인도','도로정비팀'],'인도파손':['인도','도로정비팀'],'인도':['인도','도로정비팀'],'포트홀':['지방도 유지관리','도로정비팀'],'도로파손':['지방도 유지관리','도로정비팀'],'도로보수':['지방도 유지관리','도로정비팀'],'파인도로':['지방도 유지관리'],'제설':['지방도 유지관리','도로정비팀','자연재난'],'눈치우기':['지방도 유지관리','도로정비팀'],'염화칼슘':['도로관리 물품','도로정비팀'],
+ '도로':['지방도 유지관리','도로'],'도로공사':['농어촌도로','지방도','도로점용'],'굴착':['도로점용','굴착'],'도로굴착':['도로점용'],'점용':['도로점용','하천점용'],'가드레일':['도로안전시설물'],'반사경':['도로안전시설물'],'과속방지턱':['도로안전시설물','교통안전시설물'],
+ '배수로':['용배수로','배수개선','배수설비'],'수로':['용배수로'],'농수로':['용배수로'],'구거':['용배수로'],'농로':['농로'],'경작로':['기계화경작로'],'저수지':['저수지'],'양수장':['양배수장'],'배수장':['양배수장'],'관정':['관정'],
+ '하천':['하천'],'개울':['소하천','세천'],'도랑':['세천','소하천'],'세천':['세천'],'폭설':['자연재난','지방도 유지관리'],'한파':['자연재난'],'가뭄':['한해','농업용수개발'],'자매도시':['국제교류'],'국제교류':['국제교류'],'홍수':['자연재난','도시침수'],'침수':['도시침수','자연재난'],'태풍':['자연재난','재난'],'지진':['지진'],'폭염':['자연재난'],'재해':['재해','자연재난'],
+ '가로등':['가로등'],'보안등':['보안등'],'전등':['보안등','가로등'],'신호등':['신호등'],'횡단보도':['교통안전시설물'],
+ '간판':['옥외광고'],'현수막':['옥외광고'],'광고물':['옥외광고'],'노점':['노점상'],'공원':['도시공원','공원'],'놀이터':['놀이터'],'벤치':['도시공원'],'공중화장실':['공중화장실'],'화장실':['공중화장실','이동식화장실'],
+ '쓰레기':['생활쓰레기','생활폐기물'],'대형폐기물':['생활폐기물','생활쓰레기'],'불법투기':['생활폐기물'],'종량제':['종량제'],'음식물':['음식물류폐기물','음식폐기물'],'음식물쓰레기':['음식물류폐기물','음식폐기물'],'교량':['교량유지관리','교량'],'다리':['교량유지관리'],'재활용':['재활용품'],'분리수거':['재활용품'],'폐비닐':['영농폐비닐'],'폐농약':['폐농약병'],'청소차':['청소차량'],'석면':['석면'],'슬레이트':['슬레이트'],
+ '소음':['소음'],'층간소음':['생활소음'],'공사소음':['생활소음','소음'],'악취':['악취'],'냄새':['악취'],'먼지':['비산먼지','미세먼지'],'미세먼지':['미세먼지'],'매연':['대기','조기폐차'],'폐수':['폐수'],'수질오염':['수질','오염총량'],
+ '강아지':['유기동물','동물'],'고양이':['유기동물','동물'],'길고양이':['유기동물','동물'],'반려동물':['유기동물','동물'],'유기견':['유기동물'],'멧돼지':['유해야생동물'],'고라니':['유해야생동물'],'야생동물':['유해야생동물','야생동식물'],'수렵':['수렵면허'],'사냥':['수렵면허'],
+ '전기차':['전기자동차','전기차'],'충전소':['충전인프라','충전시설'],'조기폐차':['조기폐차'],'태양광':['태양광'],'도시가스':['도시가스'],'연탄':['연탄'],'에너지바우처':['에너지바우처'],
+ '주차':['주정차','주차장'],'불법주차':['불법주정차'],'주차단속':['불법주정차','주차위반'],'주차장':['주차장'],'버스':['버스 관련','버스'],'시내버스':['버스 관련'],'버스노선':['버스 관련'],'노선':['버스 관련'],'정류장':['버스 관련'],'택시':['택시'],'터미널':['여객터미널'],'자동차등록':['자동차 등록','차량등록'],'차량등록':['차량등록','자동차 등록'],'번호판':['차량등록'],'방치차량':['무단방치'],'면허반납':['면허 반납'],'자전거':['자전거'],
+ '묘지':['장사','추모공원'],'장례':['장사','화장'],'화장장':['화장','승천원'],'납골':['추모공원','장사'],'봉안':['추모공원','장사'],
+ '경로당':['경로당'],'무료급식':['경로식당','식사배달'],'경로식당':['경로식당'],'도시락':['식사배달','경로식당'],'어르신':['노인복지','경로당'],'노인':['노인복지'],'기초연금':['기초연금'],'노인일자리':['노인일자리'],'독거노인':['독거노인'],'장애인':['장애인'],'장애인등록':['장애정도심사','장애인'],'돌봄':['통합돌봄','돌봄'],
+ '기초수급':['기초생계급여','생활보장'],'수급자':['기초생계급여','생활보장'],'생계비':['기초생계급여','긴급복지'],'긴급지원':['긴급복지'],'의료급여':['의료급여'],'고독사':['고독사'],'보훈':['보훈'],'국가유공자':['보훈'],'자원봉사':['자원봉사'],
+ '어린이집':['어린이집'],'유치원':['어린이집','보육'],'보육료':['보육','어린이집'],'아동수당':['아동수당'],'부모급여':['부모급여'],'아동학대':['아동학대'],'청소년':['청소년'],'다문화':['다문화'],'한부모':['한부모','가족센터'],'아이돌봄':['아이돌봄'],'여성':['여성'],
+ '복무':['초과근무','복무'],'복무점검':['초과근무','복무'],'당직':['당직'],'청사관리':['청사 시설공사','청사방호'],'청사':['청사 시설공사','청사방호','청사안내'],'인사':['인사팀','7급이하인사','인사위원회'],'인사발령':['인사팀','7급이하인사'],'발령':['인사팀','7급이하인사'],'행정정보':['행정정보공동이용','행정정보'],'홈페이지':['대표 홈페이지','홈페이지'],'마을안길':['주민숙원사업'],'안길':['주민숙원사업'],'숙원사업':['주민숙원사업'],'가축분뇨':['가축분뇨배출시설','가축분뇨'],'조류인플루엔자':['가금질병','가축전염병'],'조류독감':['가금질병','가축전염병'],'구제역':['구제역'],'돼지열병':['아프리카돼지열병'],'병해충':['농작물 병해충','돌발병해충','병해충'],'전입신고':['주민등록일반','주민등록'],'전입신고서':['주민등록일반','주민등록'],'벼병해충':['농작물 병해충','돌발병해충'],'농작물병해충':['농작물 병해충','돌발병해충'],'과수병해충':['농작물 병해충','돌발병해충'],'가축분뇨처리':['가축분뇨배출시설','가축분뇨/개인하수'],'출산장려금':['출산지원사업','출산 축하'],'출산지원':['출산지원사업'],'출산축하':['출산 축하'],'출산':['출산','모자보건'],'임신':['임신','임산부'],'임산부':['임산부','모자보건'],'산후조리':['산후','산모'],'난임':['난임'],'첫만남':['첫만남'],'결혼':['결혼'],'결혼장려금':['결혼장려금'],'다자녀':['다자녀'],'전입':['전입'],'이사':['이사비','전입'],
+ '외국인':['외국인'],'계절근로자':['계절근로자'],'귀농':['귀농'],'귀촌':['귀촌'],'청년':['청년센터','청년'],'일자리':['일자리'],'취업':['일자리','여성취업'],'창업':['창업'],
+ '소상공인':['소상공인 영업환경','소상공인'],'착한가격':['착한가격업소'],'물가':['물가안정'],'전통시장':['전통시장'],'공장':['공장설립'],'공장등록':['공장설립'],'산업단지':['산업단지','농공단지'],'산단':['산업단지','농공단지'],'기업':['기업유치','투자기업'],'투자':['투자유치'],
+ '농지':['농지'],'농지전용':['농지전용'],'개발행위':['개발행위'],'건축허가':['건축허가'],'건축신고':['건축신고','신고'],'불법건축':['위반건축물'],'무허가건물':['위반건축물'],'이행강제금':['이행강제금'],'빈집':['빈집'],'아파트':['공동주택'],'주택':['주택'],'철거':['해체허가','빈집'],
+ '측량':['측량','지적'],'지적':['지적'],'경계':['경계','지적'],'공시지가':['공시지가'],'땅값':['공시지가'],'부동산':['부동산'],'도로명':['도로명'],'주소':['주소','도로명'],
+ '여권':['여권'],'주민등록':['주민등록'],'등본':['주민등록'],'인감':['인감'],'가족관계':['가족관계'],'민원서류':['제증명','무인민원발급기'],'국민신문고':['국민신문고'],
+ '세금':['지방세'],'재산세':['재산세'],'자동차세':['자동차세'],'취득세':['취득세'],'주민세':['주민세'],'체납':['체납'],'세외수입':['세외수입'],'고향사랑':['고향사랑기부제'],'기부':['고향사랑기부제','기부'],
+ '예방접종':['예방접종'],'독감':['예방접종','백신'],'백신':['백신','예방접종'],'코로나':['코로나','감염병'],'감염병':['감염병'],'결핵':['결핵'],'모기':['방역소독','방역'],'방역':['방역'],'소독':['방역소독','소독'],
+ '식당':['일반음식점','식품접객업','영업신고'],'음식점':['일반음식점','식품접객업'],'영업신고':['영업신고'],'식품위생':['식품위생','식품접객업'],'미용실':['공중위생'],'숙박':['공중위생'],'병원':['의료기관'],'약국':['의약','의료기관'],
+ '금연':['금연'],'담배':['금연'],'치매':['치매안심센터','치매'],'치매검사':['치매조기검진','치매'],'정신건강':['정신건강'],'우울':['정신건강','자살'],'자살':['자살'],'건강검진':['검진'],'암검진':['검진','암환자'],'진료':['진료'],'보건지소':['보건지소'],'진단서':['진단서'],'물리치료':['물리치료'],'한의':['한방진료','한의약'],
+ '관광':['관광'],'축제':['대표축제','축제','페스티벌'],'캠핑':['캠핑'],'야영장':['야영','캠핑'],'경천섬':['경천섬'],'휴양림':['휴양림'],'곶감':['곶감'],'산불':['산불'],'산사태':['산사태'],'나무':['가로수','산림사업'],'가로수':['가로수'],'벌목':['벌채'],'벌채':['벌채'],'산지전용':['산지전용'],'임도':['임도'],'숲':['도시숲','산림'],'정원':['정원'],
+ '체육관':['체육시설','국민체육센터'],'운동장':['시민운동장','체육시설'],'수영장':['국민체육센터','체육시설'],'체육대회':['체육대회'],'생활체육':['생활체육'],'마을회관':['마을회관'],'새마을':['새마을'],
+ '도서관':['도서관'],'평생교육':['평생교육','평생학습'],'평생학습':['평생학습'],'박물관':['박물관'],'유물':['유물'],'문화재':['국가유산','문화재','매장문화재'],'국가유산':['국가유산'],'공연':['공연','문화회관'],'문화회관':['문화회관'],'예술':['예술'],'승마':['승마'],
+ '농기계':['농기계'],'농기계임대':['임대농기계','농기계임대'],'농업교육':['농업인실용교육','농업대학'],'병해충':['병해충'],'토양검사':['토양검정'],'토양검정':['토양검정'],'비료':['비료'],'농약':['농약'],'스마트팜':['스마트팜'],'직불금':['직불'],'농민수당':['농어민수당'],'농어민수당':['농어민수당'],'공공비축미':['공공비축미'],'벼':['수도작','식량작물'],'사과':['과수'],'포도':['포도'],'과수':['과수'],'고추':['고추'],
+ '축산':['축산'],'축사':['축사'],'가축분뇨':['가축분뇨'],'구제역':['구제역'],'럼피스킨':['럼피스킨'],'조류인플루엔자':['방역'],'돼지열병':['ASF','방역'],'사료':['사료'],'우유급식':['학교우유급식'],'낚시':['내수면'],
+ '로컬푸드':['로컬푸드'],'원산지':['원산지'],'수출':['수출'],'농산물판매':['농산물','유통'],'브랜드':['명실상주','브랜드'],
+ '수도':['상수도','급수'],'수돗물':['상수도','수질검사'],'단수':['누수','상수도'],'누수':['누수'],'물이안나와요':['출수불량'],'수압':['출수불량'],'계량기':['급수','누수'],'수도요금':['수도요금','상수도요금'],'상수도':['상수도'],'급수공사':['급수공사'],'수질검사':['수질검사'],
+ '하수도':['하수도'],'하수관':['하수관로'],'하수구':['하수도 긴급보수','하수도 유지관리','준설'],'맨홀':['하수도 긴급보수','하수도 유지관리'],'하수도막힘':['하수도 긴급보수','준설'],'정화조':['개인하수','분뇨수집운반'],'분뇨':['분뇨수집운반','개인하수'],'하수도요금':['하수도요금'],'지하수':['지하수'],
+ '재난':['재난'],'민방위':['민방위'],'시민안전보험':['시민안전보험'],'안전보험':['시민안전보험'],'승강기':['승강기'],'엘리베이터':['승강기'],'CCTV':['CCTV'],'씨씨티비':['CCTV'],'중대재해':['중대재해'],'병무':['병무'],
+ '보도자료':['보도자료'],'언론':['언론','출입기자'],'홍보':['시정홍보','홍보'],'SNS':['SNS','소셜미디어'],'감사':['감사'],'고충민원':['고충민원'],'정보공개':['정보공개'],'홈페이지':['홈페이지'],
+ '인사':['인사'],'승진':['인사'],'공무직':['공무직'],'당직':['당직'],'청사':['청사'],'의전':['의전'],'국외출장':['공무국외여행'],'해외출장':['공무국외여행'],
+ '계약':['계약'],'입찰':['입찰'],'공유재산':['공유재산관리계획','공유재산 실태조사','공유재산'],'이장':['이통장'],'통장':['이통장'],'이통장':['이통장'],'반상회':['반상회'],'시유지':['공유재산'],'급여':['보수지급','급여'],'월급':['보수지급'],'연말정산':['연말정산'],'예산':['예산편성','예산'],'추경':['예산편성'],'예산전용':['전용'],'공모사업':['공모사업'],'공약':['공약'],'조례':['조례'],'행정사무감사':['행정사무감사'],'의회':['의회'],'통계':['통계'],
+ '농업기반':['농업기반','용배수로','수리시설물'],'농업기반시설':['농업기반','수리시설물','용배수로'],'수리시설':['수리시설물'],'경지정리':['경지정리'],'농업용수':['농업용수개발','농촌용수'],'주민숙원':['주민숙원사업'],'숙원사업':['주민숙원사업'],'마을안길':['주민숙원사업'],'도시재생':['도시재생'],'도시계획':['도시계획'],'용도지역':['용도지역'],'보상':['보상'],'토지보상':['토지보상','보상']
+};
+
+/* 물어보는 말투 다듬기: "강아지를 잃어버렸는데 어디에 물어봐?" → "강아지" */
+/* 다른 말과 함께 오면 빼는 흔한 말 */
+var SJF_SOFT=['공무원','직원','게시','처리','개최','실시','제출','요청','안내','알림','업무','관련','담당','신고','허가','이용','작업','발급','피해','막힘','단속','승인','설립','이의','이의신청','청소','예방','교육','문제','불편','고장','파손','공사','사업','지원','관리','포장','신청','접수','처리','민원'];
+var SJF_ASKWORDS=['어디','어디서','어디에','어디로','누구','누구한테','누가','어느','무슨','어떤','어떻게','왜','언제','담당','담당자','담당부서','부서','팀','알려줘','알려주세요','알고','싶어','싶어요','싶은데','물어봐','물어봐요','물어보려면','문의처','연락처','전화번호','번호','방법','궁금해','궁금해요','궁금한데','좀','혹시','저','제가','우리집','집','앞','근처','옆','동네','마을','있어요','있는데','없어요','됐어요','됐는데','해요','해줘','해주세요','할까','하나요','되나요','돼요','요','이거','그거','이건','이런','저런','같은','관련해서','때문에','너무','계속','자꾸','아직','빨리','다시','또','처음','새로','받고','받으려면','하고','하는','하면','하려면','해야','해야해','해야돼','합니다','합니까','입니다','있나요','어디야','누구야','뭐야','뭐','뭘'];
+function sjfNormQ(line){
+  var t=String(line||'').replace(/[?？!~…]+/g,' ');
+  // 자연어 문장 흔한 표현
+  t=t.replace(/(도로|길|아스팔트)[에이가]?\s*(구멍|움푹|패였|패인|파였|파인|꺼졌)/g,' 포트홀 ')
+   .replace(/(개|강아지|반려견|고양이)[가이는]?\s*\S*\s*(짖|물었|물려|돌아다)/g,' 동물보호 ')
+   .replace(/(유기견|유기묘|떠돌이\s*개)/g,' 동물보호 ')
+   .replace(/시끄러\S*|소음\S*/g,' 소음 ')
+   .replace(/(창고|집|건물|주택|축사|농막|컨테이너)[를을]?\s*(새로\s*)?(지으|짓|지을|세우|놓으|놓을|두려)\S*/g,' $1 건축허가 가설건축물 ')
+   .replace(/논[을를]?\s*밭[으으]?로/g,' 농지 ').replace(/(밭|논)에\s*(집|창고|건물)/g,' 농지전용 ')
+   .replace(/(신규\s*)?직원\s*교육|공무원\s*교육/g,' 상시학습 ')
+   .replace(/하천[에의]?\s*(쓰레기|오물)/g,' 하천감시원 하천 ')
+   .replace(/주민등록\s*등본|주민등록\s*초본|등본|초본/g,' 주민등록 ');
+  t=t.replace(/물이\s*안\s*나와/g,' 출수불량 ').replace(/물\s*새/g,' 누수 ').replace(/불이\s*(안|꺼)/g,' 보안등 ').replace(/길\s*고양이/g,' 길고양이 ');
+  return t.split(/\s+/).map(function(w){
+    if(!w) return '';
+    if(SJF_ASKWORDS.indexOf(w)>=0) return '';
+    var x=w.replace(/(하려면|하는데|했는데|했어요|했어|하고\s*싶어요?|하고싶어요?|싶어요?|싶은데|해야\S*|하나요|되나요|됐어요|됐는데|났어요|났는데|생겼어요|생겼는데|있어요|있는데|없어요|없는데|해주세요|해줘요?|할때|할\s*때|하면|해요|합니다|인가요|인데|인지|는지|은지|려면)$/,'');
+    if(x.length>=2 && x!==w){ w=x; }
+    else if(/(어요|아요|어서|아서|는데|은데|려고|으면|니다|까요|세요|었|았|겠)$/.test(w)) return '';
+    if(w.length>2 && !sjfKnown(w)){ var y=w.replace(/(으로|에서는|에서|에게|한테|이랑|랑|까지|부터|이나|이요|을|를|이|가|은|는|도|로|와|의)$/,''); if(y!==w && sjfKnown(y)) w=y; else if(/(을|를|에서|에게|한테|으로)$/.test(w)) w=y; }
+    return w.length>=2?w:'';
+  }).filter(Boolean).join(' ');
+}
+
+var SJF_ALLTEXT='', SJF_DEPTS={}, SJF_LAST_VIA={};
+function sjfKnown(t){ return !!SJF_SYN[t] || (t.length>=2 && SJF_ALLTEXT.indexOf(t)>=0); }
+function sjfUseList(list){ SJF_ALLTEXT=list.map(function(p){ return p._duty+' '+p._duty.replace(/\s+/g,''); }).join('\n');
+  SJF_DEPTS={}; list.forEach(function(p){ p.dept.split(/\s+/).forEach(function(x){ SJF_DEPTS[x]=1; }); }); }
+/* 사람 목록 검색: 바로 찾고 → 비슷한 말 → 띄어쓰기 무시 → 두 글자씩 쪼개 짐작 */
+function sjfSmartSearch(list, q){
+  var out=[], seen={}, via={};
+  function add(p, why){ if(!seen[p.key]){ seen[p.key]=1; out.push(p); if(why) via[p.key]=why; } }
+  function find(term, why){ var n=0, tn=term.replace(/\s+/g,'');
+    list.forEach(function(p){ var h=p.dept+' '+p.pos+' '+p._duty; // 이름은 똑같을 때만 (이장 → 이장○ 같은 잘못 맞음 막기)
+      if(p.name===term || (/\d{3}/.test(term) && p.tel.replace(/\D/g,'').indexOf(term.replace(/\D/g,''))>=0) || h.indexOf(term)>=0 || h.replace(/\s+/g,'').indexOf(tn)>=0){ add(p, why); n++; } }); return n; }
+  var direct=find(q,'');
+  var keys=SJF_SYN[q]?[q]:Object.keys(SJF_SYN).filter(function(k){ return k.length>=2 && q.length>k.length && q.indexOf(k)>=0; });
+  keys.forEach(function(k){ SJF_SYN[k].forEach(function(t){ if(t!==q) find(t, q+'→'+t); }); });
+  if(!out.length && q.length>=3){ // 두 글자 조각이 두 개 넘게 담당업무에 있는 사람
+    var bi=[]; for(var i=0;i<q.length-1;i++){ var b=q.slice(i,i+2); if(/^[가-힣]{2}$/.test(b) && bi.indexOf(b)<0) bi.push(b); }
+    if(bi.length>=2) list.forEach(function(p){ var d=p._duty.replace(/\s+/g,''), m=bi.filter(function(b){ return d.indexOf(b)>=0; }).length; if(m>=Math.min(bi.length,2) && m>=bi.length*0.6) add(p, q+'와 비슷한 업무'); });
+  }
+  SJF_LAST_VIA[q]=via; return out;
+}
+
+/* 원래 함수에 덧씌우기 */
+(function(){
+  var _ex=sjfExtract;
+  sjfExtract=function(line){
+    var n=sjfNormQ(line); var r=_ex(n.trim()?n:line);
+    if(r.dept && !SJF_DEPTS[r.dept]){ if(r.words.indexOf(r.dept)<0) r.words.unshift(r.dept); r.dept=null; } // 화장실·미용실 같은 말은 부서가 아님
+    var flat=n.replace(/\s+/g,''), ks=Object.keys(SJF_SYN).filter(function(k){ return k.length>=2 && flat.indexOf(k)>=0; });
+    ks.sort(function(a,b){ return b.length-a.length; });
+    ks=ks.filter(function(k,i){ return !ks.slice(0,i).some(function(o){ return o.indexOf(k)>=0; }); });
+    ks=ks.filter(function(k){ return !r.words.some(function(x){ return x.length>k.length && x.indexOf(k)>=0; }); }); // 소하천처럼 더 긴 말이 있으면 그대로
+    if(ks.length){ var w=r.words.filter(function(x){ return !ks.some(function(k){ return k.indexOf(x)>=0; }); });
+      r.words=ks.concat(w); }
+    if(r.words.length>1){ var hard=r.words.filter(function(x){ return SJF_SOFT.indexOf(x)<0; }); if(hard.length) r.words=hard; }
+    r.words=r.words.slice(0,4);
+    return r; };
+  var _sc=sjfScore;
+  sjfScore=function(plan, hits, myDept){
+    var l=_sc(plan, hits, myDept);
+    // 비슷한 말로 찾은 사람은 까닭에 그 말을 보여 줌
+    l.forEach(function(c){ plan.words.forEach(function(w){ var v=SJF_LAST_VIA[w]||{}; if(v[c.p.key]){ var i=c.why.indexOf(w); if(i>=0) c.why[i]=v[c.p.key]; } }); });
+    // 부서 이름만 물으면 과장·팀장을 앞으로
+    plan.words.forEach(function(w){ if(SJF_SYN[w]) return; var v=SJF_LAST_VIA[w]||{}, direct=(hits[w]||[]).filter(function(p){ return !v[p.key]; }).length;
+      if(direct) l.forEach(function(c){ if(v[c.p.key] && c.why.indexOf(w)<0 && c.why.indexOf(v[c.p.key])>=0) c.score-=3; }); }); // 글자 그대로 맞은 사람이 있으면 비슷한 말로만 맞은 사람은 뒤로
+    plan.words.forEach(function(w){ var t=SJF_SYN[w]; if(!t) return; l.forEach(function(c){ var d=String(c.p._duty||''); if(d.indexOf(t[0])>=0) c.score+=2; if(d.split(/[,，]/)[0].indexOf(t[0])>=0) c.score+=1; }); });
+    plan.words.forEach(function(w){ l.forEach(function(c){ var f=String(c.p._duty||'').split(/[,，]/)[0]; if(f.indexOf(w)>=0) c.score+=1; }); }); // 담당업무 첫머리에 그 말이 있으면 그 일이 주업무
+    l.sort(function(a,b){ return b.score-a.score || a.p.name.localeCompare(b.p.name); });
+    var deptOnly=(plan.words.length||plan.dept) && plan.words.every(function(w){ return SJF_DEPTS[w]; });
+    var head=function(c){ return /과장|실장|국장|소장|원장|관장/.test(c.p.pos)?0:(/팀장/.test(c.p.pos)?2:4); };
+    if(deptOnly){ var tg=plan.dept||plan.words[0]; var rk=function(c){ return head(c)-(c.p.dept===tg||c.p.dept.split(' ').pop()===tg?1:0); }; l.sort(function(a,b){ return rk(a)-rk(b); }); }
+    else if(plan.words.length===1 && (hits[plan.words[0]]||[]).length>=12 && (!SJF_SYN[plan.words[0]] || SJF_SYN[plan.words[0]][0]===plan.words[0])){ // 상수도처럼 넓은 말 하나면 그 부서 책임자를 앞으로
+      var top=l[0]?sjfDeptParts(l[0].p.dept).main:''; var same=l.filter(function(c){ return sjfDeptParts(c.p.dept).main===top; }).length;
+      if(same>=l.length*0.6){ l.sort(function(a,b){ return (b.score-a.score) || (head(a)-head(b)); }); var hd=l.filter(function(c){ return sjfDeptParts(c.p.dept).main===top && head(c)<4; }).sort(function(a,b){ return head(a)-head(b); })[0]; if(hd){ l.splice(l.indexOf(hd),1); l.unshift(hd); } } }
+    return l;
+  };
+  var _ph=sjfPersonHtml;
+  sjfPersonHtml=function(c, plan){
+    var d=sjfDeptParts(c.p.dept), info=SJF_DEPT_INFO[c.p.dept]||SJF_DEPT_INFO[d.main];
+    return _ph(c, plan)+(info?'<div class="dinfo"><b>'+sjfEsc(d.main)+'</b>에서 하는 일: '+sjfEsc(info)+'</div>':'');
+  };
+})();
+
+/* ===== 읍면동: 본청 부서 업무를 읍면동에서 받는 사람 짐작 ===== */
+/* 읍면동 담당업무는 "건설, 도시, 농촌개발"처럼 본청 부서 이름으로 적혀 있어요. 본청 담당 부서를 읍면동 업무 이름으로 바꿔 찾아요. */
+var SJF_UP_KEYS={
+ '건설과':['건설'],'도시과':['도시','가로등'],'농촌개발과':['농촌개발','숙원'],'안전재난실':['안전재난','재난','민방위'],
+ '교통에너지과':['교통에너지','교통'],'환경관리과':['환경','청소'],'산림녹지과':['산림','산불'],
+ '사회복지과':['기초생활','사회복지','맞춤형복지','긴급지원'],'노인장애인복지과':['노인복지','장애인복지','경로당','노인일자리','장사'],
+ '아이여성행복과':['아이여성','아동여성','아동','보육'],'행복민원과':['주민등록','민원','인감','가족관계','제증명'],
+ '인구정책실':['인구정책','인구'],'총무과':['총무','서무','인사'],'회계과':['회계','공유재산','청사'],'세정과':['세무','세정','체납'],
+ '기획예산실':['기획','예산'],'공보감사실':['공보','감사'],'문화예술과':['문화예술','문화'],'관광진흥과':['관광'],
+ '새마을체육과':['새마을','체육'],'투자경제과':['투자경제','지역경제','경제'],'경제산업국':['산업'],
+ '농업정책과':['농정','농산','직불','농지'],'축산과':['축산'],'유통마케팅과':['유통마케팅','유통'],'스마트농업과':['스마트농업','귀농'],
+ '건축과':['건축'],'상수도사업소':['상하수도','상수도'],'하수도사업소':['상하수도','하수도'],'건설도시국':['건설'],
+ '보건소':['보건'],'평생학습원':['평생학습'],'농업기술센터':['농업기술센터']
+};
+var SJF_UP_ASK=['담당자','담당','연락처','전화','전화번호','번호','누구','사무소','행정복지센터','주민센터','면사무소','동사무소','읍사무소','책임자'];
+/* 말 자체로 읍면동 담당을 정하는 경우 (본청과 읍면동 일이 다른 것) */
+var SJF_UP_WORD={'전입':['주민등록'],'전입신고':['주민등록'],'등본':['주민등록'],'초본':['주민등록'],'주민등록':['주민등록'],'인감':['인감'],'인감증명':['인감'],'여권':['민원'],
+ '이통장':['이통장','총무','서무'],'이장':['이통장','총무','서무'],'통장':['이통장','총무','서무'],'기초연금':['노인','경로당'],'경로당':['경로당','노인'],'기초생활':['기초생활'],'기초생활수급':['기초생활'],'수급자':['기초생활'],
+ '배수로':['배수로','도로','건설'],'포트홀':['도로','건설'],'도로':['도로','건설'],'농로':['농로','도로','건설'],'제설':['제설','도로','건설'],'하천':['하천','건설'],'소하천':['하천','건설'],'세천':['하천','건설'],'교량':['도로','건설'],
+ '농업기반시설':['농업기반','건설'],'주민숙원':['숙원','농촌개발'],'숙원사업':['숙원','농촌개발'],'가로등':['가로등','도시'],'보안등':['보안등','가로등','도시'],
+ '농기계':['농업기술센터'],'농기계임대':['농업기술센터'],'불법주차':['교통'],'불법주정차':['교통'],'쓰레기':['환경','청소'],'불법투기':['환경','청소'],'산불':['산불'],'멧돼지':['환경'],
+ '계약':['회계'],'보도자료':['공보'],'홍보':['공보'],'개발행위':['도시','건설'],'개발행위허가':['도시','건설'],'농지전용':['농지전용','농지'],'예방접종':['보건'],'건강검진':['보건'],'예산':['예산','회계'],'예산전용':['예산','회계']};
+function sjfUpKeysFor(plan, hq){
+  var ks=[];
+  plan.words.forEach(function(w){ var k=SJF_UP_WORD[w]||(SJF_SYN[w]||[]).map(function(t){ return SJF_UP_WORD[t]; }).filter(Boolean)[0]||[]; k.forEach(function(x){ if(ks.indexOf(x)<0) ks.push(x); }); });
+  if(hq){ var d=sjfDeptParts(hq.p.dept), m=SJF_UP_KEYS[hq.p.dept]||SJF_UP_KEYS[d.main]||SJF_UP_KEYS[d.main.split(' ').pop()]||SJF_UP_KEYS[d.main.split(' ')[0]]||[]; m.forEach(function(k){ if(ks.indexOf(k)<0) ks.push(k); }); }
+  return ks;
+}
+/* 읍면동 사람의 담당업무를 쉼표로 나눠, 열쇠말과 얼마나 맞는지 점수 */
+function sjfUpScore(p, ks){
+  if(/(읍장|면장|동장)/.test(p.pos)) return 0;
+  var toks=String(p._duty||'').split(/[,，、·\/()]+/).map(function(t){ return t.trim(); }).filter(function(t){ return t && !/제외/.test(t); });
+  var best=0;
+  ks.forEach(function(k,ki){ var wgt=ks.length-ki; toks.forEach(function(t,ti){ var s=0, tt=t.replace(/\s+/g,'');
+    if(/(업무전반|업무총괄|총괄)/.test(tt)) s=(tt.indexOf(k)===0?1:0); else if(tt===k) s=6; else if(tt.indexOf(k)===0) s=4; else if(tt.indexOf(k)>=0) s=2;
+    if(s){ s=wgt*20+s*10-ti; if(s>best) best=s; } }); });
+  return best;
+}
+(function(){
+  var _ex2=sjfExtract;
+  sjfExtract=function(line){ var r=_ex2(line);
+    r.words=r.words.filter(function(w){ for(var i=0;i<SJF_PLACES.length;i++){ var P=SJF_PLACES[i]; if(w===P || w===P+'장' || w===P.slice(0,-1)+'장'){ if(!r.place) r.place=P; return false; } } return SJF_UP_ASK.indexOf(w)<0 || !r.place; });
+    return r; };
+  var _h=sjfHasWordHit;
+  sjfHasWordHit=function(c, plan){ if(sjfPlaceOf(c.p.dept) && c._hit!=null) return !!c._hit; return !!c._hit || _h(c, plan); };
+  var _sc=sjfScore;
+  sjfScore=function(plan, hits, myDept){
+    var l=_sc(plan, hits, myDept);
+    l.forEach(function(c){ if(plan.words.some(function(w){ return c.why.some(function(y){ return y===w || y.indexOf(w+'→')===0; }); })) c._hit=true; });
+    var list=SJF_CUR_LIST||[]; if(!list.length) return l;
+    var hq=l.filter(function(c){ return !sjfPlaceOf(c.p.dept); })[0];
+    var ks=sjfUpKeysFor(plan, hq);
+    // 면장·동장만 물었으면 (예: 화서면장, 화서면 연락처) 그 읍면동 책임자를 앞으로
+    if(plan.place && !plan.words.length){ var hd=l.filter(function(c){ return c.p.dept===plan.place && /(읍장|면장|동장)/.test(c.p.pos); })[0]; if(hd){ l.splice(l.indexOf(hd),1); l.unshift(hd); } return l; }
+    l.forEach(function(c){ if(sjfPlaceOf(c.p.dept)) c._hit=!!c._hit; });
+    if(!ks.length) return l;
+    var byPl={};
+    l.forEach(function(c){ var pl=sjfPlaceOf(c.p.dept); if(!pl || !c._hit || byPl[pl]) return; var d=String(c.p._duty||'').replace(/\s+/g,'');
+      if(plan.words.some(function(w){ return d.indexOf(w)>=0; })) byPl[pl]=c; else c._hit=false; });
+    SJF_PLACES.forEach(function(pl){
+      if(byPl[pl]) return;
+      var best=null, bs=0;
+      list.forEach(function(p){ if(p.dept!==pl) return; var s=sjfUpScore(p, ks); if(s>bs){ bs=s; best=p; } });
+      if(!best) return;
+      var c=l.filter(function(x){ return x.p.key===best.key; })[0];
+      if(!c){ c={p:best, score:0, why:[]}; l.push(c); }
+      c._hit=true; c._mirror=(hq?sjfDeptParts(hq.p.dept).main:'')||ks[0];
+      // 이 읍면동에서 다른 사람이 먼저 뽑히지 않게, 이 사람을 그 읍면동 후보 중 맨 앞으로
+      var i=l.indexOf(c), j=-1; l.forEach(function(x,xi){ if(j<0 && sjfPlaceOf(x.p.dept)===pl) j=xi; });
+      if(j>=0 && j<i){ l.splice(i,1); l.splice(j,0,c); }
+    });
+    return l;
+  };
+  var _ph=sjfPersonHtml;
+  sjfPersonHtml=function(c, plan){
+    var h=_ph(c, plan), pl=sjfPlaceOf(c.p.dept);
+    if(pl) h+='<div class="dinfo"><b>'+sjfEsc(pl)+'</b> 행정복지센터'+(c._mirror?' · 본청 <b>'+sjfEsc(c._mirror)+'</b> 공문을 받는 담당으로 짐작했어요':'')+'</div>';
+    return h;
+  };
+})();
+/* 붙여 넣은 목록도 같은 방식으로 찾기 */
+(function(){
+  var _le=sjfLocalEngine, cur=null;
+  sjfLocalEngine=function(list){
+    var e=_le(list); cur=list; sjfUseList(list); SJF_CUR_LIST=list;
+    e.search=async function(q){ if(cur!==list){ cur=list; sjfUseList(list); } SJF_CUR_LIST=list; return sjfSmartSearch(list, q); };
+    return e;
+  };
+})();
+/* ===== 직렬별 추천 검색어 (각 말은 이 명단으로 시험해 맞는 부서가 나오는 것만) ===== */
+var SJF_SERIES={
+ '행정':['예산 전용','공사 계약','이통장','선거','정보공개','공무국외여행','공유재산','보도자료','급여'],
+ '세무':['재산세','자동차세','취득세','지방소득세','체납 징수','고향사랑기부'],
+ '사회복지':['기초생활수급','기초연금','긴급복지','장애인 활동지원','어린이집','노인일자리'],
+ '토목':['도로점용','배수로 정비','소하천 정비','포트홀','교량 점검','주민숙원사업','개발행위허가','도시계획도로'],
+ '건축':['건축허가','가설건축물','위반건축물','빈집 정비','농촌주택개량','공동주택'],
+ '농업':['공익직불','농기계 임대','농지전용','비료 지원','가축 방역','스마트팜','귀농귀촌'],
+ '녹지':['산불 예방','산지전용','가로수','재선충','숲가꾸기','공원 관리'],
+ '환경':['쓰레기 불법투기','대기 배출시설','폐수','소음','미세먼지','멧돼지','전기차 보조금'],
+ '보건':['예방접종','식품 영업신고','치매','금연','감염병','방역 소독'],
+ '전산':['홈페이지','개인정보 보호','온나라','행정전자서명','CCTV 관제','정보공개'],
+ '전기·기계':['가로등 고장','보안등','신재생에너지','승강기 안전','버스 노선','불법주차 단속'],
+ '수도':['상수도 누수','마을상수도','수질검사','하수도 요금','배수설비 신고','정화조'],
+ '지적·민원':['지적측량','도로명주소','공시지가','여권','인감증명','농지전용']
+};
+function sjfSerNow(){ try{ var s=localStorage.getItem('sjf_series'); if(s && SJF_SERIES[s]) return s; }catch(e){} return ''; }
+function sjfSerHtml(){ var now=sjfSerNow();
+  return '<div class="ser"><span>내 직렬</span><button data-s=""'+(now?'':' class="on"')+'>전체</button>'+Object.keys(SJF_SERIES).map(function(k){ return '<button data-s="'+sjfEsc(k)+'"'+(k===now?' class="on"':'')+'>'+sjfEsc(k)+'</button>'; }).join('')+'</div>'; }
+function sjfExHtml(){ var now=sjfSerNow(), L=now?SJF_SERIES[now]:SJF_EXAMPLES;
+  return (now?sjfEsc(now)+'직이 자주 찾는 업무 ':'자주 찾는 업무 ')+L.map(function(x){ return '<button>'+sjfEsc(x)+'</button>'; }).join(''); }
+function sjfSerBind(el){ var s=el.querySelector('.ser'), ex=el.querySelector('.ex:not(.mex)'); if(!s||!ex) return;
+  s.addEventListener('click',function(ev){ var b=ev.target.closest('button'); if(!b) return; var k=b.getAttribute('data-s')||'';
+    try{ if(k) localStorage.setItem('sjf_series',k); else localStorage.removeItem('sjf_series'); }catch(e){}
+    s.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); }); ex.innerHTML=sjfExHtml(); }); }
+/* ===== 지역을 나눠 맡는 업무: 담당업무에 적힌 담당 지역 읽기 ===== */
+/* 예) "누수 및 출수불량 민원처리 ※ 함창,사벌,이안", "건축허가 및 신고(화북, 화서, 내서, 동문)", "화서면보건지소" */
+var SJF_DONG=['남원동','북문동','계림동','동문동','동성동','신흥동'];
+function sjfShort(P){ return P==='사벌국면'?['사벌국','사벌']:[P.slice(0,-1)]; }
+function sjfAreasOf(duty){
+  var d=String(duty||''), out=[];
+  function add(P){ if(out.indexOf(P)<0) out.push(P); }
+  function scan(seg){ var f=[];
+    SJF_PLACES.forEach(function(P){ var ok=seg.indexOf(P)>=0 || sjfShort(P).some(function(s){ return new RegExp(s+'(?![강천지산단리느나보])').test(seg); }); if(ok) f.push(P); });
+    if(/동\s*지역/.test(seg)) SJF_DONG.forEach(function(P){ if(f.indexOf(P)<0) f.push(P); });
+    return f; }
+  // 괄호 안이나 ※ 뒤에 적힌 지역 목록
+  (d.match(/\(([^)]*)\)/g)||[]).concat((d.match(/※[^※]*/g)||[])).forEach(function(seg){ scan(seg).forEach(add); });
+  // 괄호 없이 지역을 두 곳 넘게 늘어놓은 경우 (예: "함창, 모동, 화동 … 개발행위 허가")
+  if(!out.length){ var f=scan(d.replace(/낙동강[^,]*/g,'')); if(f.length>=2) f.forEach(add); }
+  // 보건지소·진료소처럼 한 곳을 맡은 경우
+  if(!out.length){ var m=d.match(/(\S{1,4}(읍|면|동))\s*\S{0,4}(보건지소|보건진료소)/) || d.match(/(\S{2,3})(보건지소)/); if(m){ scan(m[0]).forEach(add); } }
+  if(/동\s*지역/.test(d)) SJF_DONG.forEach(add);
+  return out;
+}
+function sjfAreas(p){ if(p._areas===undefined) p._areas=sjfPlaceOf(p.dept)?[]:sjfAreasOf(p._duty); return p._areas; }
+function sjfMyArea(){ try{ var v=localStorage.getItem('sjf-mydept')||''; return SJF_PLACES.indexOf(v)>=0?v:''; }catch(e){ return ''; } }
+(function(){
+  var _ex3=sjfExtract;
+  sjfExtract=function(line){ var r=_ex3(line); if(!r.place){ var a=sjfMyArea(); if(a){ r.place=a; r._defaultPlace=true; } } return r; };
+  var _sc3=sjfScore;
+  sjfScore=function(plan, hits, myDept){
+    var l=_sc3(plan, hits, myDept);
+    var hqs=l.filter(function(c){ return !sjfPlaceOf(c.p.dept); });
+    if(!hqs.length) return l;
+    var top=hqs[0], topMain=sjfDeptParts(top.p.dept).main;
+    // 같은 부서에서 같은 말로 걸린 사람 중 지역을 나눠 맡은 사람들
+    var hitW=function(c){ return c.why.filter(function(y){ return !/소속|업무에 |우선 부서/.test(y); }); };
+    var tw=hitW(top).join('|');
+    var grp=hqs.filter(function(c){ return sjfDeptParts(c.p.dept).main===topMain && sjfAreas(c.p).length && hitW(c).join('|')===tw && c.score>=top.score-4; });
+    if(grp.length<2 && !(grp.length===1 && plan.place)) return l;
+    var pl=plan.place;
+    if(pl){ // 지역을 알면 그곳 맡은 사람을 1순위로
+      var mine=grp.filter(function(c){ return sjfAreas(c.p).indexOf(pl)>=0; });
+      if(mine.length){ mine.forEach(function(c){ c.score+=6; c.why.push(pl+' 담당'); }); l.sort(function(a,b){ return b.score-a.score; }); plan._areaHit=true; }
+    }
+    var first=l.filter(function(c){ return !sjfPlaceOf(c.p.dept); })[0];
+    var hasPl=function(c){ return pl && sjfAreas(c.p).indexOf(pl)>=0 ? 0 : 1; };
+    first._areaGroup=grp.slice().sort(function(a,b){ return (hasPl(a)-hasPl(b)) || (SJF_PLACES.indexOf(sjfAreas(a.p)[0])-SJF_PLACES.indexOf(sjfAreas(b.p)[0])); });
+    first._areaMiss=!!(pl && !plan._areaHit);
+    first._areaPlace=pl||'';
+    return l;
+  };
+  var _ph3=sjfPersonHtml;
+  sjfPersonHtml=function(c, plan){
+    var h=_ph3(c, plan); if(!c._areaGroup || c._areaGroup.length<2) return h;
+    var pl=c._areaPlace;
+    var rows=c._areaGroup.map(function(g){ var a=sjfAreas(g.p), here=pl && a.indexOf(pl)>=0;
+      return '<li'+(here?' class="here"':'')+'><span>'+sjfEsc(a.map(function(x){ return x.replace(/(읍|면|동)$/,''); }).join('·'))+'</span><b>'+sjfEsc(g.p.name)+'</b> '+sjfTel(g.p.tel)+'</li>'; }).join('');
+    return h+'<div class="area"><div class="ah">이 업무는 지역을 나눠 맡아요'+(pl&&c._areaMiss?' · <b>'+sjfEsc(pl)+'</b>이 적힌 사람이 없어 대표 담당을 먼저 보여 드려요':pl?' · <b>'+sjfEsc(pl)+'</b> 담당을 1순위로 골랐어요':' · 지역을 함께 적거나 아래 "우리 지역"을 고르면 1순위를 골라 드려요')+'</div><ul>'+rows+'</ul></div>';
+  };
+})();
+
+// ── 자리에 없을 때 대신 물어볼 사람 (같은 팀 팀장·팀원) ──
+// 명단에 팀 칸이 비어 있어, 같은 부서 안에서 팀장 줄부터 다음 팀장 전까지를 한 팀으로 짐작한다.
+function sjfTeamMark(list){
+  var dept=null, grp=-1, head=null;
+  list.forEach(function(p,i){
+    if(p.dept!==dept){ dept=p.dept; head=null; grp=i; p._grpHead=null; }
+    var f0=String(p._duty||'').split(/[,，]/)[0].trim();
+    if(/팀장/.test(p.pos||'') || (!p.pos && /^[가-힣·]{2,8}(팀)?\s*(업무\s*)?(총괄|전반)$/.test(f0) && !/(과|소|실|센터|국|면|읍|동)\s*(업무\s*)?(총괄|전반)$/.test(f0))){ grp=i; head=p; }
+    p._grp=dept+'#'+grp; p._lead=head;
+  });
+}
+(function(){
+  var _le=sjfLocalEngine;
+  sjfLocalEngine=function(list){ sjfTeamMark(list); return _le(list); };
+  var _sc=sjfScore;
+  sjfScore=function(list, plan, myDept){
+    var l=_sc(list, plan, myDept);
+    var f=l.filter(function(c){ return !sjfPlaceOf(c.p.dept); })[0]; if(f) f._backup=true;
+    return l;
+  };
+  var _ph=sjfPersonHtml;
+  sjfPersonHtml=function(c, plan){
+    var h=_ph(c, plan); if(!c._backup || !SJF_CUR_LIST) return h;
+    var p=c.p, words=(plan&&plan.words)||[];
+    var mates=SJF_CUR_LIST.filter(function(q){ return q._grp===p._grp && q!==p && !/팀장/.test(q.pos||'') && !/(과장|소장|국장|센터장|실장)$/.test(q.pos||''); });
+    var share=function(q){ var d=String(q._duty||''); return words.filter(function(w){ return d.indexOf(w)>=0; }).length; };
+    mates.sort(function(a,b){ return share(b)-share(a); });
+    var out=[];
+    if(mates[0]) out.push('<b>'+sjfEsc(mates[0].name)+'</b> '+sjfTel(mates[0].tel)+(share(mates[0])?' (같은 업무도 맡음)':' (같은 팀)'));
+    if(p._lead && p._lead!==p) out.push((/팀장/.test(p._lead.pos||'')?'팀장 ':'팀 총괄 ')+'<b>'+sjfEsc(p._lead.name)+'</b> '+sjfTel(p._lead.tel));
+    if(!out.length) return h;
+    return h+'<div class="bk">자리에 없으면 · '+out.join(' · ')+'</div>';
+  };
+})();
+
+// ── 이름·부서로 찾기 (상주시 직원검색을 보기 좋게 다시 만든 것) ──
+function sjfDirHtml(){
+  return '<div class="dir" style="display:none"><div class="dbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="dq" type="search" autocomplete="off" placeholder="이름, 부서, 전화 뒷자리"><button class="dx" title="지우기">×</button></div>'+
+    '<div class="dmsg"></div><div class="dres"></div><div class="dl"></div></div>';
+}
+function sjfHue(t){ var h=0; t=String(t||''); for(var i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))%360; return h; }
+function sjfMark(text, v){ var t=sjfEsc(text); if(!v) return t; var e=sjfEsc(v); return t.split(e).join('<mark>'+e+'</mark>'); }
+function sjfTeamName(lead){
+  if(!lead) return '';
+  var n=(String(lead._duty||'').match(/^([가-힣A-Za-z0-9·]+?팀?)\s*(업무\s*)?(전반|총괄)/)||[])[1];
+  if(n && /팀장/.test(lead.pos||'') && !/팀$/.test(n)) n+='팀';
+  return n||'';
+}
+function sjfDirBind(el){
+  var dir=el.querySelector('.dir'); if(!dir) return;
+  var L=SJF_CUR_LIST||[], q=dir.querySelector('.dq'), res=dir.querySelector('.dres'), dl=dir.querySelector('.dl'), dm=dir.querySelector('.dmsg');
+  var depts=[]; L.forEach(function(p){ if(depts.indexOf(p.dept)<0) depts.push(p.dept); });
+  var hq=depts.filter(function(d){ return !sjfPlaceOf(d); }), up=depts.filter(function(d){ return sjfPlaceOf(d); });
+  var cnt={}; L.forEach(function(p){ cnt[p.dept]=(cnt[p.dept]||0)+1; });
+  var chip=function(d){ return '<button class="dc" data-d="'+sjfEsc(d)+'"><span>'+sjfEsc(d.replace(/^(보건소|농업기술센터) /,''))+'</span><i>'+(cnt[d]||0)+'</i></button>'; };
+  var sec=function(t,arr){ return '<div class="dsec"><div class="dst">'+t+' <i>'+arr.length+'곳</i></div><div class="dgr">'+arr.map(chip).join('')+'</div></div>'; };
+  dl.innerHTML=sec('실·과·사업소',hq)+sec('읍면동',up);
+  var row=function(p,v,showDept){
+    var d=String(p._duty||''), tm=sjfTeamName(p._lead), dig=String(p.tel||'').replace(/[^0-9]/g,'');
+    return '<li class="pr"><div class="av" style="--h:'+sjfHue(p.dept)+'">'+sjfEsc(String(p.name).charAt(0))+'</div>'+
+      '<div class="pm"><div class="pn"><b>'+sjfMark(p.name,v)+'</b>'+(p.pos?'<span class="pp">'+sjfEsc(p.pos)+'</span>':'')+'</div>'+
+      '<div class="ps">'+(showDept?'<button class="pd" data-d="'+sjfEsc(p.dept)+'">'+sjfEsc(p.dept)+'</button>'+(tm?' · '+sjfEsc(tm):''):'')+(showDept?' · ':'')+'<span class="pt">'+sjfMark(String(p.tel||''),v.replace(/[^0-9]/g,'').length>=3?v.replace(/[^0-9]/g,''):'')+'</span></div>'+
+      (d?'<div class="pu">'+sjfMark(d,v)+'</div>':'')+'</div>'+
+      (dig.length>=9?'<a class="call" href="tel:'+dig+'" title="전화 걸기"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z"/></svg></a>':'')+'</li>';
+  };
+  var bindIn=function(){
+    res.querySelectorAll('[data-d]').forEach(function(b){ b.onclick=function(ev){ ev.stopPropagation(); showDept(b.getAttribute('data-d')); }; });
+    res.querySelectorAll('.pr').forEach(function(li){ li.onclick=function(ev){ if(ev.target.closest('a,button')) return; li.classList.toggle('open'); }; });
+  };
+  var showDept=function(d){
+    var m=L.filter(function(p){ return p.dept===d; }), groups=[], cur=null;
+    m.forEach(function(p){ if(!cur || cur.k!==p._grp){ cur={k:p._grp, lead:p._lead, ps:[]}; groups.push(cur); } cur.ps.push(p); });
+    var head=m[0];
+    res.innerHTML='<div class="dhead"><button class="back">‹ 부서 목록</button><div class="dn">'+sjfEsc(d)+'</div><div class="dmeta">'+m.length+'명 · '+groups.filter(function(g){ return g.lead; }).length+'개 팀</div></div>'+
+      groups.map(function(g){ var tn=g.lead?(sjfTeamName(g.lead)||g.lead.name+' 팀장'):(sjfPlaceOf(d)?'읍면장·직속':'부서장·직속');
+        return '<div class="tm"><div class="th"><span>'+sjfEsc(tn)+'</span><i>'+g.ps.length+'명</i></div><ul>'+g.ps.map(function(p){ return row(p,'',false); }).join('')+'</ul></div>'; }).join('')+
+      '<div class="dnote">팀 구분은 명단 순서로 짐작했어요. 사람을 누르면 담당업무를 다 볼 수 있어요.</div>';
+    dl.style.display='none'; dm.textContent=''; bindIn();
+    res.querySelector('.back').onclick=function(){ q.value=''; run(); };
+    dir.scrollIntoView({block:'start',behavior:'smooth'});
+  };
+  dl.addEventListener('click',function(ev){ var b=ev.target.closest('button[data-d]'); if(b) showDept(b.getAttribute('data-d')); });
+  var run=function(){
+    var v=q.value.trim(); dir.classList.toggle('typing',!!v);
+    if(!v){ res.innerHTML=''; dl.style.display=''; dm.textContent='상주시 직원 '+L.length+'명 · 부서를 누르면 팀별 조직도가 나와요'; return; }
+    var dig=v.replace(/[^0-9]/g,''), hit=[];
+    var dhit=depts.filter(function(d){ return d.indexOf(v)>=0; });
+    L.forEach(function(p){
+      var s=0;
+      if(p.name===v) s=100; else if(p.name.indexOf(v)===0) s=80; else if(p.name.indexOf(v)>=0) s=60;
+      else if(dig.length>=3 && String(p.tel||'').replace(/[^0-9]/g,'').slice(-dig.length)===dig) s=50;
+      else if(v.length>=2 && String(p._duty||'').indexOf(v)>=0) s=10;
+      if(s) hit.push({p:p,s:s});
+    });
+    hit.sort(function(a,b){ return b.s-a.s; });
+    var top=hit.filter(function(h){ return h.s>=50; }), duty=hit.filter(function(h){ return h.s<50; });
+    dl.style.display='none';
+    var h='';
+    if(dhit.length) h+='<div class="rgrp"><div class="rt">부서</div><div class="dgr">'+dhit.map(chip).join('')+'</div></div>';
+    if(top.length) h+='<div class="rgrp"><div class="rt">사람 <i>'+top.length+'</i></div><ul>'+top.slice(0,30).map(function(x){ return row(x.p,v,true); }).join('')+'</ul></div>';
+    if(duty.length) h+='<div class="rgrp"><div class="rt">담당업무에 "'+sjfEsc(v)+'" <i>'+duty.length+'</i></div><ul>'+duty.slice(0,20).map(function(x){ return row(x.p,v,true); }).join('')+'</ul>'+(duty.length>20?'<div class="dnote">20명까지만 보여요. 업무로 찾으려면 위 "업무로 찾기"가 더 정확해요.</div>':'')+'</div>';
+    if(!h) h='<div class="empty">"'+sjfEsc(v)+'"와 맞는 사람이 없어요.<br>성만 넣거나 부서 이름으로 찾아보세요.</div>';
+    res.innerHTML=h; dm.textContent=''; bindIn();
+  };
+  q.addEventListener('input',run);
+  dir.querySelector('.dx').onclick=function(){ q.value=''; run(); q.focus(); };
+  run();
+  var mode=el.querySelector('.mode');
+  if(mode) mode.addEventListener('click',function(ev){ var b=ev.target.closest('button'); if(!b) return;
+    mode.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); });
+    var d=b.getAttribute('data-m')==='dir'; mode.classList.toggle('m2',d);
+    el.querySelectorAll('.box,.me,.ser,.ex,.rec,.fb,.msg,.out,.tools,.lead').forEach(function(x){ x.style.display=d?'none':''; });
+    dir.style.display=d?'block':'none'; if(d) q.focus(); });
+}
+
+// 게시판용 파일: 방문자 수·좋아요·많이 찾은 업무는 뺐어요 (어디로도 보내는 것 없음)
+function sjfStatHtml(){ return ''; }
+function sjfStatBind(el){}
+
+/* ===== 내 업무로 추천 (v1.3): 소속 부서와 담당업무를 넣으면 그 일과 이어진 다른 부서 업무를 추천 ===== */
+var _sjfMeL=null;
+function sjfMeList(){ if(!_sjfMeL){ try{ _sjfMeL=sjfParseStaff(SJF_REAL_TSV); }catch(e){ _sjfMeL=[]; } } return _sjfMeL; }
+function sjfMeDepts(){ var o=[]; sjfMeList().forEach(function(p){ if(p.dept && o.indexOf(p.dept)<0) o.push(p.dept); }); return o; }
+function sjfMeGet(){ try{ var v=JSON.parse(localStorage.getItem('sjf-me')||'null'); if(v && v.d) return v; }catch(e){} return null; }
+function sjfMeSegs(duty){
+  return String(duty||'').replace(/※[^,]*/g,'').replace(/\([^)]*\)/g,'').split(/[,，·\/\n]|\s및\s|\s등\s/)
+    .map(function(s){ return s.replace(/\s+/g,' ').replace(/^[-\d.)\s]+/,'').replace(/(에 관한 사항|관련 업무|업무|사항)$/,'').trim(); })
+    .filter(function(s){ return s.length>=2 && s.length<=16 && !/전반|총괄|서무|기타|보조|지원$/.test(s); });
+}
+var SJF_ME_DULL=/(총괄|전반|사무관리|공유재산|회계$|기금|^일반회계|^특별회계)|^(국\s*)?(업무\s*조정|회계|예산|서무|보상|민원접수|행정사|민원조정위원회|청사방호|청사안내|복무|당직|차량|물품|문서|기록물|홍보|교육|통계|평가|계약|정비|점검|공사|사업|관리|민원|운영|협조)$/;
+function sjfMeWords(s){ return String(s).split(/[\s·]+/).filter(function(w){ return w.length>=2 && !/^(관리|사업|업무|민원|처리|운영|지원|추진|관련|및|등|정비|허가|신청|공사|설치|조성|점검|협의|계획|시행|유지|보수|구매)$/.test(w); }); }
+function sjfMeRecs(dept, duty){
+  var L=sjfMeList(), mine=sjfMeSegs(duty), out=[], seen={}, isUp=(typeof SJF_PLACES!=='undefined' && SJF_PLACES.indexOf(dept)>=0);
+  function add(s, why){ s=s.replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').replace(/^\[[^\]]*\]\s*/,'').trim(); if(s.length<3||s.length>14||SJF_ME_DULL.test(s)) return; if(typeof SJF_PLACES!=='undefined' && SJF_PLACES.some(function(pl){ return s===pl || s===pl.replace(/(읍|면|동)$/,''); })) return; var k=s.replace(/\s/g,''); if(seen[k]) return; seen[k]=1; out.push({q:s, why:why}); }
+  if(isUp){
+    /* 읍면동: 내 담당업무 이름(건설, 도시…)에 맞는 본청 부서의 실무 업무 */
+    var tgt=[]; mine.forEach(function(m){ Object.keys(SJF_UP_KEYS).forEach(function(d){ if(SJF_UP_KEYS[d].some(function(k){ return m.indexOf(k)>=0||k.indexOf(m)>=0; }) && tgt.indexOf(d)<0) tgt.push(d); }); });
+    var per=Math.max(1, Math.ceil(10/Math.max(1,tgt.length)));
+    tgt.forEach(function(d){ var n=0;
+      String((typeof SJF_DEPT_INFO!=='undefined'&&SJF_DEPT_INFO[d])||'').split(/,\s*/).forEach(function(part){ if(n>=per) return;
+        var t=part.split('·')[0].replace(/\s*(개설과 유지보수|유지보수|운영|지원|관리)$/,'').trim(); var b=out.length; add(t, d); if(out.length>b) n++; });
+      L.forEach(function(p){ if(n>=per || p.dept!==d || /과장|실장|소장|국장|팀장/.test(p.pos||'')) return; var ss=sjfMeSegs(p.duty||p._duty); for(var i=0;i<ss.length&&i<3;i++){ var b=out.length; add(ss[i], d); if(out.length>b){ n++; break; } } }); });
+  } else {
+    /* 본청·사업소: 내 담당업무 낱말이 다른 부서 담당업무에 나오는 곳 */
+    var words=[]; mine.forEach(function(m){ sjfMeWords(m).forEach(function(w){ if(words.indexOf(w)<0) words.push(w); }); });
+    var cand={};
+    L.forEach(function(p){ if(p.dept===dept) return; sjfMeSegs(p.duty||p._duty).forEach(function(s){ var hit=words.filter(function(w){ return s.indexOf(w)>=0; }).length; if(hit){ var k=s; if(!cand[k]) cand[k]={s:s,n:0,d:p.dept}; cand[k].n+=hit; } }); });
+    Object.keys(cand).map(function(k){ return cand[k]; }).sort(function(a,b){ return b.n-a.n || a.s.length-b.s.length; }).forEach(function(c){ if(out.length<10) add(c.s, c.d); });
+  }
+  return out.slice(0,10);
+}
+function sjfMeHtml(){
+  var me=sjfMeGet()||{}, D=sjfMeDepts();
+  return '<div class="me"><div class="me-h"><b>내 업무로 추천 받기</b><span>소속과 담당업무를 넣으면 자주 찾을 일을 골라 드려요. 이 컴퓨터에만 저장돼요.</span></div>'+
+    '<div class="me-f"><select class="md"><option value="">내 소속</option>'+D.map(function(d){ return '<option'+(d===me.d?' selected':'')+'>'+sjfEsc(d)+'</option>'; }).join('')+'</select>'+
+    '<select class="mn"><option value="">이름 고르면 담당업무 채움</option></select>'+
+    '<input class="mu" placeholder="담당업무 예) 배수로, 농로, 소하천" value="'+sjfEsc(me.u||'')+'">'+
+    '<button class="mg">추천 받기</button></div><div class="mex"></div></div>';
+}
+function sjfMeBind(el){
+  var box=el.querySelector('.me'); if(!box) return;
+  if(!document.getElementById('sjf-me-css')){ var st=document.createElement('style'); st.id='sjf-me-css';
+    st.textContent='#sjf-panel .me{margin:14px 0 0;padding:12px 14px;border:1px solid #dbe6fb;background:#f7faff;border-radius:12px}'+
+    '#sjf-panel .me-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13px}#sjf-panel .me-h b{color:#1d4ed8}#sjf-panel .me-h span{color:#64748b;font-size:12px}'+
+    '#sjf-panel .me-f{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#sjf-panel .me-f select,#sjf-panel .me-f input{border:1px solid #d5dce6;border-radius:8px;padding:6px 8px;font-size:13px;background:#fff;min-width:0}'+
+    '#sjf-panel .me-f .md{flex:0 1 150px}#sjf-panel .me-f .mn{flex:0 1 190px}#sjf-panel .me-f .mu{flex:1 1 200px}'+
+    '#sjf-panel .me-f .mg{border:0;background:#2563eb;color:#fff;border-radius:8px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}'+
+    '#sjf-panel .mex{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0;font-size:13px}#sjf-panel .mex:empty{display:none}#sjf-panel .mex button,#sjf-panel .rec button{border:1px solid #dbe3ee;background:#fff;color:#33393f;border-radius:999px;padding:3px 12px;font-size:13px;cursor:pointer}#sjf-panel .mex button:hover,#sjf-panel .rec button:hover{border-color:#256ef4;color:#256ef4}#sjf-panel .rec{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 4px;font-size:13px;color:#8a949e}#sjf-panel .rec:empty{display:none}#sjf-panel .rec .rc{border:0;background:none;color:#8a949e;font-size:12px;padding:0 4px;text-decoration:underline}#sjf-panel .cpy{margin-left:8px;border:1px solid #dbe3ee;background:#fff;color:#5b646e;border-radius:6px;padding:0 7px;font-size:11.5px;cursor:pointer;vertical-align:2px}#sjf-panel .cpy:hover{border-color:#256ef4;color:#256ef4}#sjf-panel .cpy.done{border-color:#1a7f5a;color:#1a7f5a}#sjf-panel kbd{font:inherit;font-size:11px;border:1px solid #d5dce6;border-bottom-width:2px;border-radius:4px;padding:0 4px;color:#5b646e;background:#fff}#sjf-panel .mex .mt{flex-basis:100%;font-size:12px;color:#64748b}#sjf-panel .mex button small{color:#94a3b8;margin-left:4px;font-size:11px}';
+    document.head.appendChild(st); }
+  var md=box.querySelector('.md'), mn=box.querySelector('.mn'), mu=box.querySelector('.mu'), mg=box.querySelector('.mg'), mex=box.querySelector('.mex');
+  function names(){ var d=md.value; mn.innerHTML='<option value="">이름 고르면 담당업무 채움</option>'+sjfMeList().filter(function(p){ return p.dept===d; }).map(function(p,i){ return '<option value="'+i+'">'+sjfEsc(p.name)+(p.pos?' ('+sjfEsc(p.pos)+')':'')+'</option>'; }).join(''); mn._L=sjfMeList().filter(function(p){ return p.dept===d; }); }
+  function show(){ var d=md.value, u=mu.value.trim(); if(!d||!u){ mex.innerHTML=''; return; }
+    var R=sjfMeRecs(d,u);
+    mex.innerHTML=R.length?'<span class="mt">'+sjfEsc(d)+' · 내 업무와 이어진 일 (누르면 바로 찾아요)</span>'+R.map(function(r){ return '<button data-q="'+sjfEsc(r.q)+'">'+sjfEsc(r.q)+'<small>'+sjfEsc(r.why)+'</small></button>'; }).join('')
+      :'<span class="mt">맞는 추천을 못 찾았어요. 담당업무를 "배수로, 농로"처럼 쉼표로 나눠 적어 보세요.</span>'; }
+  md.onchange=function(){ names(); var my=el.querySelector('.my'); if(my && !my.value && typeof SJF_PLACES!=='undefined' && SJF_PLACES.indexOf(md.value)>=0){ my.value=md.value; try{ localStorage.setItem('sjf-mydept',md.value); }catch(e){} } };
+  mn.onchange=function(){ var p=(mn._L||[])[+mn.value]; if(p){ mu.value=p.duty||p._duty||""; } };
+  mg.onclick=function(){ try{ localStorage.setItem('sjf-me', JSON.stringify({d:md.value,u:mu.value.trim()})); }catch(e){} show(); };
+  mu.onkeydown=function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); mg.click(); } };
+  mex.onclick=function(ev){ var b=ev.target.closest('button'); if(!b) return; var ta=el.querySelector('.box textarea'); ta.value=b.getAttribute('data-q'); ta.dispatchEvent(new Event('input')); el.querySelector('.go').click(); };
+  if(md.value) names(); show();
+}
+(function(){ var _h=sjfSerHtml, _b=sjfSerBind; sjfSerHtml=function(){ return sjfMeHtml()+_h(); }; sjfSerBind=function(el){ _b(el); sjfMeBind(el); }; })();
+
+/* ===== v1.3: 최근 찾은 업무 · 담당자 복사 · / 키로 검색창 ===== */
+function sjfRecGet(){ try{ var v=JSON.parse(localStorage.getItem('sjf-recent')||'[]'); return Array.isArray(v)?v.slice(0,8):[]; }catch(e){ return []; } }
+function sjfRecPut(q){ q=String(q||'').replace(/\s+/g,' ').trim(); if(q.length<2||q.length>40) return; var L=sjfRecGet().filter(function(x){ return x!==q; }); L.unshift(q); try{ localStorage.setItem('sjf-recent', JSON.stringify(L.slice(0,8))); }catch(e){} }
+function sjfRecPaint(el){ var r=el.querySelector('.rec'); if(!r) return; var L=sjfRecGet();
+  r.innerHTML=L.length?'최근 찾은 업무 '+L.map(function(x){ return '<button>'+sjfEsc(x)+'</button>'; }).join('')+'<button class="rc" title="이 컴퓨터에서 지워요">지우기</button>':''; }
+function sjfCopyText(t, btn){
+  var ok=function(){ if(btn){ var o=btn.textContent; btn.textContent='복사됨'; btn.classList.add('done'); setTimeout(function(){ btn.textContent=o; btn.classList.remove('done'); },1400); } };
+  var fb=function(){ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); ok(); }catch(e){} ta.remove(); };
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(ok, fb); } else fb();
+}
+(function(){
+  var _ph=sjfPersonHtml;
+  sjfPersonHtml=function(c, plan){ var h=_ph(c, plan), p=c.p||{}; var t=[p.dept,p.name,p.pos,p.tel].filter(Boolean).join(' ');
+    return h.replace('</span>', '</span>').replace(/(<span class="nm">[\s\S]*?)(<div class="duty">)/, '$1<button class="cpy" data-c="'+sjfEsc(t)+'" title="부서·이름·전화를 복사해요 (문서등록대장 등에 붙여넣기)">복사</button>$2'); };
+  var _rk=sjfRankHtml;
+  sjfRankHtml=function(hq, plan){ var h=_rk(hq, plan); if(!h) return h; var L=sjfRankList(hq, plan);
+    var parts=h.split('</div><div class="r'); // 각 li의 첫 줄(.rt) 끝에 복사 단추
+    return h.replace(/<div class="rt">([\s\S]*?)<\/div>/g, function(m, inner){ var c=L.shift(); if(!c) return m; var p=c.p, t=[p.dept,p.name,p.pos,p.tel].filter(Boolean).join(' ');
+      return '<div class="rt">'+inner+'<button class="cpy" data-c="'+sjfEsc(t)+'" title="부서·이름·전화 복사">복사</button></div>'; }); };
+  var _b=sjfSerBind;
+  sjfSerBind=function(el){ _b(el);
+    var ex=el.querySelector('.ex:not(.mex)'); if(ex && !el.querySelector('.rec')){ var r=document.createElement('div'); r.className='rec'; ex.parentNode.insertBefore(r, ex.nextSibling); }
+    sjfRecPaint(el);
+    var rec=el.querySelector('.rec'), ta=el.querySelector('.box textarea'), go=el.querySelector('.go');
+    if(rec) rec.addEventListener('click', function(ev){ var b=ev.target.closest('button'); if(!b) return;
+      if(b.classList.contains('rc')){ try{ localStorage.removeItem('sjf-recent'); }catch(e){} sjfRecPaint(el); return; }
+      ta.value=b.textContent; ta.dispatchEvent(new Event('input')); go.click(); });
+    if(go) go.addEventListener('click', function(){ String(ta.value||'').split('\n').forEach(function(l){ sjfRecPut(l); }); setTimeout(function(){ sjfRecPaint(el); }, 0); }, true);
+    el.addEventListener('click', function(ev){ var b=ev.target.closest('.cpy'); if(!b) return; ev.preventDefault(); ev.stopPropagation(); sjfCopyText(b.getAttribute('data-c'), b); });
+    document.addEventListener('keydown', function(ev){ if(ev.key!=='/' || ev.ctrlKey || ev.metaKey || ev.altKey) return; var t=ev.target; if(t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; if(!ta || ta.offsetParent===null) return; ev.preventDefault(); ta.focus(); });
+    if(ta && !/\//.test(ta.getAttribute('placeholder')||'')) ta.setAttribute('title','어디서든 / 키를 누르면 여기로 와요');
+  };
+})();
+
+/* ===== v1.4: 상주시 직원검색 바로가기 (메일·상세정보는 시 직원검색에서) ===== */
+var SJF_CITY='https://www.sangju.go.kr/sms/mobile/adr/schlist.asp';
+var SJF_CITY_ORG='https://www.sangju.go.kr/sms/mobile/adr/list.asp?pType=T';
+function sjfToast(t){
+  var d=document.getElementById('sjf-toast'); if(!d){ d=document.createElement('div'); d.id='sjf-toast'; document.body.appendChild(d); }
+  d.textContent=t; d.className='on'; clearTimeout(sjfToast._t); sjfToast._t=setTimeout(function(){ d.className=''; }, 3200);
+}
+function sjfCityOpen(name){
+  name=String(name||'').trim();
+  if(name){ sjfCopyText(name, null); sjfToast('"'+name+'" 이름을 복사했어요. 시 직원검색 창에 붙여 넣고 이름을 누르면 메일이 나와요.'); }
+  try{ window.open(SJF_CITY, '_blank', 'noopener'); }catch(e){}
+}
+function sjfCityBtn(n){ return '<button class="city" data-n="'+sjfEsc(n)+'" title="시 직원검색에서 메일·상세정보 보기 (이름이 복사돼요)">메일·상세</button>'; }
+(function(){
+  var css='#sjf-panel .city{margin-left:4px;border:1px solid #cfe0d6;background:#f3faf6;color:#1a7f5a;border-radius:6px;padding:0 7px;font-size:11.5px;cursor:pointer;vertical-align:2px}#sjf-panel .city:hover{border-color:#1a7f5a}'+
+    '#sjf-panel .cityln{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}#sjf-panel .cityln a{display:inline-flex;align-items:center;gap:4px;border:1px solid #cfe0d6;background:#f3faf6;color:#1a7f5a;border-radius:999px;padding:3px 11px;font-size:12.5px;text-decoration:none}#sjf-panel .cityln a:hover{border-color:#1a7f5a}#sjf-panel .cityln span{font-size:12px;color:#8a949e;align-self:center}'+
+    '#sjf-panel .pr .city{margin-left:6px}'+
+    '#sjf-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1f2933;color:#fff;font-size:13.5px;line-height:1.45;padding:10px 16px;border-radius:10px;max-width:min(92vw,460px);opacity:0;pointer-events:none;transition:all .2s;z-index:99999;box-shadow:0 6px 20px rgba(0,0,0,.18)}#sjf-toast.on{opacity:1;transform:translate(-50%,0)}';
+  var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+  var _ph=sjfPersonHtml;
+  sjfPersonHtml=function(c, plan){ var h=_ph(c, plan), p=c.p||{}; if(!p.name) return h;
+    return h.replace(/(<button class="cpy"[^>]*>복사<\/button>)/, '$1'+sjfCityBtn(p.name)); };
+  var _rk=sjfRankHtml;
+  sjfRankHtml=function(hq, plan){ var h=_rk(hq, plan); if(!h) return h; var L=sjfRankList(hq, plan);
+    return h.replace(/(<button class="cpy"[^>]*>복사<\/button>)(<\/div>)/g, function(m, b, e){ var c=L.shift(); return c&&c.p&&c.p.name? b+sjfCityBtn(c.p.name)+e : m; }); };
+  var _b=sjfSerBind;
+  sjfSerBind=function(el){ _b(el);
+    var brand=el.querySelector('.brand');
+    if(brand && !el.querySelector('.cityln')){ var ln=document.createElement('div'); ln.className='cityln';
+      ln.innerHTML='<a href="'+SJF_CITY+'" target="_blank" rel="noopener">상주시 직원검색 ↗</a><a href="'+SJF_CITY_ORG+'" target="_blank" rel="noopener">시 조직도 ↗</a><span>메일·최신 정보는 여기서</span>';
+      var h1=el.querySelector('h1'); (h1||brand).parentNode.insertBefore(ln, h1||brand.nextSibling); }
+    el.addEventListener('click', function(ev){ var b=ev.target.closest('.city'); if(!b) return; ev.preventDefault(); ev.stopPropagation(); sjfCityOpen(b.getAttribute('data-n')); }, true);
+    var res=el.querySelector('.dir .dres');
+    if(res){ var add=function(){ res.querySelectorAll('.pr .pn').forEach(function(pn){ if(pn.querySelector('.city')) return; var b=pn.querySelector('b'); if(!b) return; pn.insertAdjacentHTML('beforeend', sjfCityBtn(b.textContent)); }); };
+      new MutationObserver(add).observe(res, {childList:true, subtree:false}); add(); }
+  };
+})();
+
+/* ===== v1.5: 국별로 나뉜 업무 안내 (직원 피드백 반영) ===== */
+var SJF_SPLIT=[];
+function sjfSplitFor(plan){ var f=(plan&&plan.words||[]).join('').replace(/\s+/g,''); return SJF_SPLIT.filter(function(s){ return s.keys.some(function(k){ return f.indexOf(k)>=0; }); }); }
+(function(){
+  var st=document.createElement('style'); st.textContent='.splitnote{margin:0 0 10px;padding:10px 12px;border:1px solid #c9d7ef;border-radius:10px;background:#f3f7fd;font-size:14px}.splitnote b{display:block;margin-bottom:4px}.splitnote table{border-collapse:collapse}.splitnote td{padding:2px 10px 2px 0}.splitnote .snsrc{color:#667;font-size:12px;margin-top:4px}'; document.head.appendChild(st);
+  var _sc=sjfScore;
+  sjfScore=function(plan, hits, myDept){ var l=_sc(plan, hits, myDept);
+    sjfSplitFor(plan).forEach(function(s){ var c=l.filter(function(x){ return x.p.name===s.lead; })[0]; if(c){ l.splice(l.indexOf(c),1); l.unshift(c); } });
+    return l; };
+  var _rk=sjfRankHtml;
+  sjfRankHtml=function(hq, plan){ var h=_rk(hq, plan); var ss=sjfSplitFor(plan); if(!ss.length) return h;
+    var e=function(t){ return String(t).replace(/[&<>"]/g,function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); };
+    var n=ss.map(function(s){ return '<div class="splitnote"><b>'+e(s.title)+'</b><table>'+s.rows.map(function(r){ return '<tr><td>'+e(r[0])+'</td><td>'+e(r[1])+'</td></tr>'; }).join('')+'</table><div class="snsrc">'+e(s.src)+'</div></div>'; }).join('');
+    return n+(h||''); };
+})();
+
+var PLx = ["함창읍", "사벌국면", "중동면", "낙동면", "청리면", "공성면", "외남면", "내서면", "모동면", "모서면", "화동면", "화서면", "화북면", "외서면", "은척면", "공검면", "이안면", "화남면", "남원동", "북문동", "계림동", "동문동", "동성동", "신흥동"];
+var SJF_REAL_TSV = "";
+function sjfRealEngine(){
+  var L = sjfParseStaff(SJF_REAL_TSV), e = sjfLocalEngine(L);
+  e.label = '상주시 실과소·읍면동 · '+String(L.length).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'명';
+  e.foot = '2026. 12. 14. 상주시 직원검색 조직도 기준. 인사이동 뒤에는 직원검색에서 다시 확인해 주세요.';
+  e.allowLocal = false;
+  return e;
+}
+window.SJF_APP={"api": "https://script.google.com/macros/s/AKfycbwl3KdAE_H-WblR9x_pI2AG8TQ8GFUkMHRtTKw64iEY8IetX6Z43W0M3enpxhgxlEo0UQ/exec", "demo": false, "v": "2.0"};
+window.SJF_DEPT_LIST=["총무과", "회계과", "세정과", "기획예산실", "공보감사실", "의회사무국", "인구정책실", "안전재난실", "문화예술과", "관광진흥과", "새마을체육과", "사회복지과", "아이여성행복과", "노인장애인복지과", "경제산업국", "투자경제과", "환경관리과", "농업정책과", "스마트농업과", "축산과", "유통마케팅과", "산림녹지과", "건설도시국", "건설과", "도시과", "농촌개발과", "교통에너지과", "건축과", "행복민원과", "보건소", "보건소 보건위생과", "보건소 건강증진과", "보건소 질병관리과", "농업기술센터", "농업기술센터 농촌지원과", "농업기술센터 기술보급과", "농업기술센터 미래농업과", "상수도사업소", "하수도사업소", "평생학습원", "상주박물관", "국제승마장관리사업소", "함창읍", "사벌국면", "중동면", "낙동면", "청리면", "공성면", "외남면", "내서면", "모동면", "모서면", "화동면", "화서면", "화북면", "외서면", "은척면", "공검면", "이안면", "화남면", "남원동", "북문동", "계림동", "동문동", "동성동", "신흥동"];
+/* ===== 업무길잡이 앱판: 입장 페이지 · 명단 받아오기 · 문의함 · 사용량 ===== */
+var SJF_APP = window.SJF_APP || { api: '', demo: false };
+var SJF_APP_BASE = '', SJF_APP_WHO = null, SJF_APP_STATS = null, SJF_APP_NOTICE = '', SJF_APP_INSTALL = null;
+var SJF_K = { tok: 'sjf-app-token', data: 'sjf-app-data', ver: 'sjf-app-ver', base: 'sjf-app-base', who: 'sjf-app-who' };
+function sjfLs(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+function sjfE(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
+
+function sjfApi(act, payload) {
+  if (SJF_APP.demo) return Promise.resolve(sjfDemoApi(act, payload || {}));
+  var body = Object.assign({ act: act, token: sjfLs(SJF_K.tok) || '' }, payload || {});
+  return fetch(SJF_APP.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' })
+    .then(function (r) { return r.json(); });
+}
+
+/* 쇼룸(공개판)용: 서버 없이 가짜 명단으로 흉내 */
+var _sjfDemoAsk = [];
+function sjfDemoApi(act, p) {
+  var tsv = (typeof SJF_DEMO_TSV === 'string') ? SJF_DEMO_TSV : '';
+  if (act === 'depts') return { ok: true, depts: sjfDeptsOf(tsv) };
+  if (act === 'login') return { ok: true, token: 'demo', name: '체험 사용자', dept: p.dept || '체험', tsv: tsv, ver: 'demo', base: '가상 데이터', notice: '공개 체험판이에요. 이름과 업무는 모두 가짜예요.', stats: { today: 1, total: 1 } };
+  if (act === 'data') return { ok: true, ver: 'demo', tsv: p.ver === 'demo' ? undefined : tsv, base: '가상 데이터', notice: '공개 체험판이에요. 이름과 업무는 모두 가짜예요.', stats: { today: 1, total: 1 } };
+  if (act === 'ask') { var id = 'Q-체험' + (_sjfDemoAsk.length + 1); _sjfDemoAsk.push({ id: id, at: '방금', kind: p.kind, q: p.q, text: p.text, answer: '체험판이라 실제로 보내지지는 않아요.', status: '체험' }); return { ok: true, id: id }; }
+  if (act === 'mine') return { ok: true, list: _sjfDemoAsk.slice().reverse() };
+  return { ok: true };
+}
+function sjfDeptsOf(tsv) { var s = [], seen = {}; String(tsv).split('\n').slice(1).forEach(function (l) { var d = l.split('\t')[0]; if (d && !seen[d]) { seen[d] = 1; s.push(d); } }); return s; }
+
+/* 기준일을 받아 온 값으로 */
+sjfRealEngine = function () {
+  var L = sjfParseStaff(SJF_REAL_TSV), e = sjfLocalEngine(L);
+  e.label = '상주시 실과소·읍면동 · ' + String(L.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '명';
+  e.foot = (SJF_APP_BASE ? SJF_APP_BASE + ' 기준. ' : '') + '인사이동 뒤에는 직원검색에서 다시 확인해 주세요.';
+  e.allowLocal = false;
+  return e;
+};
+
+/* 국별로 나뉜 업무 안내 (시트 나뉜업무 탭에서 옴) */
+function sjfAppSplit(list) {
+  if (typeof SJF_SPLIT === 'undefined' || !Array.isArray(list)) return;
+  SJF_SPLIT.length = 0;
+  list.forEach(function (g) { if (g && Array.isArray(g.keys) && Array.isArray(g.rows)) SJF_SPLIT.push({ keys: g.keys.map(String), lead: String(g.lead || ''), title: String(g.title || ''), rows: g.rows.map(function (r) { return [String(r[0] || ''), String(r[1] || '')]; }), src: String(g.src || '') }); });
+}
+
+/* ---------- 시작 ---------- */
+function sjfAppStart() {
+  sjfAppCss();
+  try { var sp = JSON.parse(sjfLs('sjf-app-split') || 'null'); if (sp) sjfAppSplit(sp); } catch (e) { }
+  var tok = sjfLs(SJF_K.tok), cached = sjfLs(SJF_K.data);
+  if (tok && cached) {
+    SJF_APP_BASE = sjfLs(SJF_K.base) || ''; try { SJF_APP_WHO = JSON.parse(sjfLs(SJF_K.who) || 'null'); } catch (e) { }
+    sjfAppOpen(cached);
+    sjfApi('data', { ver: sjfLs(SJF_K.ver) || '' }).then(function (r) { sjfAppGot(r, true); }).catch(function () { sjfAppBar(); });
+  } else if (tok) {
+    sjfAppLoading('명단을 불러오고 있어요');
+    sjfApi('data', {}).then(function (r) { if (!sjfAppGot(r, false)) sjfAppGate(); }).catch(function () { sjfAppGate('연결이 안 돼요. 인터넷 연결을 확인하고 다시 해 주세요.'); });
+  } else sjfAppGate();
+}
+function sjfAppGot(r, live) {
+  if (!r || !r.ok) {
+    if (r && r.code === 'auth') { sjfAppLogout(true); sjfAppGate('입장 정보가 바뀌었어요. 다시 입장해 주세요.'); }
+    return false;
+  }
+  SJF_APP_STATS = r.stats || null; SJF_APP_NOTICE = r.notice || '';
+  if (r.split) { sjfAppSplit(r.split); sjfLs('sjf-app-split', JSON.stringify(r.split)); }
+  if (r.base) { SJF_APP_BASE = r.base; sjfLs(SJF_K.base, r.base); }
+  if (r.tsv) {
+    sjfLs(SJF_K.data, r.tsv); sjfLs(SJF_K.ver, r.ver || '');
+    if (live) sjfAppReload(r.tsv); else sjfAppOpen(r.tsv);
+  } else if (!live) sjfAppOpen(sjfLs(SJF_K.data));
+  sjfAppBar();
+  return true;
+}
+function sjfAppOpen(tsv) {
+  SJF_REAL_TSV = tsv; try { _sjfMeL = null; } catch (e) { }
+  var g = document.getElementById('sjf-gate'); if (g) g.remove();
+  var old = document.getElementById('sjf-panel'); if (old) old.remove();
+  sjfAppIntro();
+  sjfOpenPanel(sjfRealEngine());
+  sjfAppDecorate();
+}
+function sjfAppReload(tsv) {
+  var p = document.getElementById('sjf-panel'), ta = p && p.querySelector('textarea');
+  if (ta && ta.value.trim()) { SJF_REAL_TSV = tsv; sjfAppToast('명단이 새로 바뀌었어요. 다음 검색부터 반영돼요.'); return; }
+  sjfAppOpen(tsv); sjfAppToast('명단이 새로 바뀌어 다시 불러왔어요.');
+}
+function sjfAppIntro() {
+  var L = sjfParseStaff(SJF_REAL_TSV), d = {}; L.forEach(function (p) { d[p.dept] = 1; });
+  var t = document.querySelector('.intro .tag');
+  if (t) t.textContent = '상주시 ' + Object.keys(d).length + '개 부서 · ' + L.length + '명' + (SJF_APP_BASE ? ' · ' + SJF_APP_BASE + ' 기준' : '');
+}
+
+/* ---------- 입장 페이지 ---------- */
+function sjfAppGate(err) {
+  var old = document.getElementById('sjf-panel'); if (old) old.remove();
+  var g = document.getElementById('sjf-gate'); if (g) g.remove();
+  g = document.createElement('div'); g.id = 'sjf-gate';
+  var depts = (window.SJF_DEPT_LIST || []);
+  var opt = function (list) { return list.map(function (d) { return '<option>' + sjfE(d) + '</option>'; }).join(''); };
+  var PLs = window.PLx || [];
+  var hq = depts.filter(function (d) { return PLs.indexOf(d) < 0; }), up = depts.filter(function (d) { return PLs.indexOf(d) >= 0; });
+  g.innerHTML =
+    '<div class="gw"><div class="gi"></div>' +
+    '<div class="gt">상주시 업무길잡이</div>' +
+    '<div class="gs">업무나 공문 제목으로 담당자를 찾아요</div>' +
+    (SJF_APP.demo ? '<div class="gdemo">공개 체험판이에요. 이름과 업무는 모두 가짜이고, 아무 소속과 숫자 4자리로 들어갈 수 있어요.</div>' : '') +
+    '<label class="gl">소속</label><select class="gd"><option value="">소속을 골라 주세요</option>' +
+    (hq.length ? '<optgroup label="본청·사업소">' + opt(hq) + '</optgroup>' : '') + (up.length ? '<optgroup label="읍면동">' + opt(up) + '</optgroup>' : '') + '</select>' +
+    '<label class="gl">사무실 내선번호 4자리</label><input class="ge" inputmode="numeric" maxlength="4" placeholder="예) 7733" autocomplete="off">' +
+    '<button class="gb">입장하기</button><div class="gerr">' + sjfE(err || '') + '</div>' +
+    '<div class="gn">상주시 직원만 쓸 수 있어요. 소속과 내선번호는 입장 확인과 이용자 수 통계에만 써요.</div>' +
+    '<div class="ginst"></div>' +
+    '<div class="gf">만든 사람 이수현 · 상주시 토목직 · <a href="https://axhyeon.com" target="_blank" rel="noopener">axhyeon.com</a></div></div>';
+  document.body.appendChild(g);
+  var sel = g.querySelector('.gd'), ext = g.querySelector('.ge'), btn = g.querySelector('.gb'), er = g.querySelector('.gerr');
+  var lastDept = sjfLs('sjf-app-lastdept'); if (lastDept) sel.value = lastDept;
+  if (!depts.length || !SJF_APP.demo) sjfApi('depts').then(function (r) {   // 최신 부서 목록으로 바꾸기
+    if (!r || !r.ok || !r.depts || !r.depts.length) return; var v = sel.value; window.SJF_DEPT_LIST = r.depts;
+    var h2 = r.depts.filter(function (d) { return PLs.indexOf(d) < 0; }), u2 = r.depts.filter(function (d) { return PLs.indexOf(d) >= 0; });
+    sel.innerHTML = '<option value="">소속을 골라 주세요</option><optgroup label="본청·사업소">' + opt(h2) + '</optgroup>' + (u2.length ? '<optgroup label="읍면동">' + opt(u2) + '</optgroup>' : '');
+    sel.value = v;
+  }).catch(function () { });
+  ext.addEventListener('input', function () { ext.value = ext.value.replace(/\D/g, '').slice(0, 4); });
+  ext.addEventListener('keydown', function (e) { if (e.key === 'Enter') btn.click(); });
+  btn.onclick = function () {
+    var d = sel.value, x = ext.value;
+    if (!d) { er.textContent = '소속을 골라 주세요.'; sel.focus(); return; }
+    if (!/^\d{4}$/.test(x)) { er.textContent = '내선번호 4자리를 넣어 주세요.'; ext.focus(); return; }
+    btn.disabled = true; btn.textContent = '확인하고 있어요…'; er.textContent = '';
+    sjfApi('login', { dept: d, ext: x }).then(function (r) {
+      btn.disabled = false; btn.textContent = '입장하기';
+      if (!r || !r.ok) {
+        er.textContent = r && r.code === 'wait' ? '틀린 입력이 많아 잠깐 막혔어요. 조금 뒤에(길면 1시간) 다시 해 주세요.' :
+          r && r.code === 'nomatch' ? '소속과 내선번호가 명단과 맞지 않아요. 사무실 전화 끝 4자리를 넣어 주세요.' : '잠시 뒤에 다시 해 주세요.';
+        return;
+      }
+      sjfLs('sjf-app-lastdept', d); sjfLs(SJF_K.tok, r.token);
+      SJF_APP_WHO = { name: r.name, dept: r.dept || d }; sjfLs(SJF_K.who, JSON.stringify(SJF_APP_WHO));
+      sjfAppGot(r, false);
+    }).catch(function () { btn.disabled = false; btn.textContent = '입장하기'; er.textContent = '연결이 안 돼요. 인터넷 연결을 확인하고 다시 해 주세요.'; });
+  };
+  sjfAppInstallHint(g.querySelector('.ginst'));
+}
+function sjfAppLoading(t) {
+  var g = document.getElementById('sjf-gate'); if (g) g.remove();
+  g = document.createElement('div'); g.id = 'sjf-gate'; g.innerHTML = '<div class="gw"><div class="gi"></div><div class="gt">상주시 업무길잡이</div><div class="gs">' + sjfE(t) + '…</div></div>';
+  document.body.appendChild(g);
+}
+function sjfAppLogout(quiet) {
+  [SJF_K.tok, SJF_K.data, SJF_K.ver, SJF_K.who, 'sjf-app-split'].forEach(function (k) { sjfLs(k, null); });
+  SJF_APP_WHO = null;
+  if (!quiet) sjfAppGate();
+}
+
+/* ---------- 위쪽 띠: 누구 · 오늘/누적 · 문의함 · 설치 · 나가기 ---------- */
+function sjfAppDecorate() {
+  var p = document.getElementById('sjf-panel'); if (!p) return;
+  var w = p.querySelector('.wrap') || p;
+  if (!p.querySelector('.appbar')) {
+    var b = document.createElement('div'); b.className = 'appbar'; w.insertBefore(b, w.firstChild);
+    var n = document.createElement('div'); n.className = 'appnote'; n.hidden = true; w.insertBefore(n, b.nextSibling);
+  }
+  // 메일 대신 앱 안 문의함
+  var fb = p.querySelector('.fb');
+  if (fb) {
+    fb.innerHTML = '<b>담당이 틀렸거나 바뀌었나요?</b> 앱 안에서 바로 알려 주세요. <button class="fbq">문의·고칠 점 남기기</button>';
+    fb.querySelector('.fbq').onclick = function () { sjfAsk(true); };
+  }
+  // 검색 수 세기
+  var go = p.querySelector('.go'), ta = p.querySelector('textarea');
+  if (go && !go._sjfLog) {
+    go._sjfLog = 1;
+    go.addEventListener('click', function () {
+      var n = (ta.value || '').split('\n').filter(function (l) { return l.trim(); }).length; if (!n) return;
+      setTimeout(function () {
+        var miss = p.querySelectorAll('.out .none').length;
+        sjfApi('log', { n: n, miss: miss }).catch(function () { });
+      }, 900);
+    });
+  }
+  sjfAppBar();
+}
+function sjfAppBar() {
+  var p = document.getElementById('sjf-panel'); if (!p) return;
+  var b = p.querySelector('.appbar'); if (!b) return;
+  var w = SJF_APP_WHO, s = SJF_APP_STATS;
+  b.innerHTML = '<span class="who">' + (w ? sjfE(w.name) + ' · ' + sjfE(w.dept) : '') + '</span>' +
+    (s ? '<span class="st">오늘 ' + s.today + '명 · 누적 ' + s.total + '명</span>' : '') +
+    '<span class="sp"></span><button class="ab-ask">문의함</button><button class="ab-inst" hidden>앱 설치</button><button class="ab-out">나가기</button>';
+  b.querySelector('.ab-ask').onclick = function () { sjfAsk(false); };
+  b.querySelector('.ab-out').onclick = function () { if (confirm('나가면 다음에 소속과 내선번호를 다시 넣어야 해요. 나갈까요?')) sjfAppLogout(); };
+  var ib = b.querySelector('.ab-inst');
+  if (SJF_APP_INSTALL) { ib.hidden = false; ib.onclick = sjfAppInstall; }
+  var n = p.querySelector('.appnote');
+  if (n) { n.hidden = !SJF_APP_NOTICE; n.textContent = SJF_APP_NOTICE; }
+}
+function sjfAppToast(t) {
+  var x = document.getElementById('sjf-app-toast');
+  if (!x) { x = document.createElement('div'); x.id = 'sjf-app-toast'; document.body.appendChild(x); }
+  x.textContent = t; x.className = 'on'; clearTimeout(x._t); x._t = setTimeout(function () { x.className = ''; }, 3500);
+}
+
+/* ---------- 문의함 ---------- */
+function sjfAsk(prefill) {
+  var old = document.getElementById('sjf-ask'); if (old) old.remove();
+  var p = document.getElementById('sjf-panel'), q = '';
+  if (prefill && p) {
+    var ta = p.querySelector('textarea'), nm = p.querySelector('.out .person .nm'), dp = p.querySelector('.out .dept b');
+    q = (ta && ta.value.trim().split('\n')[0]) || '';
+    if (q && nm) q += ' → ' + (dp ? dp.textContent + ' ' : '') + nm.textContent;
+  }
+  var a = document.createElement('div'); a.id = 'sjf-ask';
+  a.innerHTML = '<div class="aw"><div class="ah"><b>문의함</b><button class="ax" aria-label="닫기">×</button></div>' +
+    '<div class="at"><button class="on" data-t="new">새 문의</button><button data-t="mine">내 문의와 답변</button></div>' +
+    '<div class="ap ap-new"><label>종류</label><select class="ak"><option>담당이 틀렸어요·바뀌었어요</option><option>이런 기능이 있으면 좋겠어요</option><option>그 밖의 문의</option></select>' +
+    '<label>찾은 말과 나온 담당 (있으면)</label><input class="aq" maxlength="200" value="' + sjfE(q) + '" placeholder="예) 행정정보공동이용 → 투자경제과 홍길동">' +
+    '<label>내용</label><textarea class="atx" maxlength="2000" placeholder="예) 우리 국 행정정보공동이용 승인은 총무과 한가람 주무관이 해요."></textarea>' +
+    '<button class="asend">보내기</button><div class="amsg"></div>' +
+    '<div class="anote">보낸 문의는 만든 사람 이수현이 보고 고쳐요. 답변은 [내 문의와 답변]에서 볼 수 있어요.</div></div>' +
+    '<div class="ap ap-mine" hidden><div class="alist">불러오고 있어요…</div></div></div>';
+  document.body.appendChild(a);
+  var close = function () { a.remove(); };
+  a.querySelector('.ax').onclick = close;
+  a.addEventListener('click', function (e) { if (e.target === a) close(); });
+  var tabs = a.querySelectorAll('.at button');
+  var show = function (t) {
+    tabs.forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); });
+    a.querySelector('.ap-new').hidden = t !== 'new'; a.querySelector('.ap-mine').hidden = t !== 'mine';
+    if (t === 'mine') sjfAskList(a.querySelector('.alist'));
+  };
+  tabs.forEach(function (b) { b.onclick = function () { show(b.dataset.t); }; });
+  var send = a.querySelector('.asend'), m = a.querySelector('.amsg');
+  send.onclick = function () {
+    var text = a.querySelector('.atx').value.trim();
+    if (!text) { m.textContent = '내용을 적어 주세요.'; return; }
+    send.disabled = true; send.textContent = '보내고 있어요…';
+    sjfApi('ask', { kind: a.querySelector('.ak').value, q: a.querySelector('.aq').value.trim(), text: text }).then(function (r) {
+      send.disabled = false; send.textContent = '보내기';
+      if (r && r.ok) { a.querySelector('.atx').value = ''; m.textContent = '접수됐어요 (' + r.id + '). 고마워요!'; setTimeout(function () { show('mine'); }, 900); }
+      else if (r && r.code === 'auth') { close(); sjfAppLogout(true); sjfAppGate('입장 정보가 바뀌었어요. 다시 입장해 주세요.'); }
+      else m.textContent = '보내지 못했어요. 잠시 뒤에 다시 해 주세요.';
+    }).catch(function () { send.disabled = false; send.textContent = '보내기'; m.textContent = '연결이 안 돼요. 잠시 뒤에 다시 해 주세요.'; });
+  };
+  if (!prefill) setTimeout(function () { a.querySelector('.atx').focus(); }, 50);
+}
+function sjfAskList(box) {
+  box.textContent = '불러오고 있어요…';
+  sjfApi('mine').then(function (r) {
+    if (!r || !r.ok) { box.textContent = '불러오지 못했어요.'; return; }
+    if (!r.list.length) { box.textContent = '아직 보낸 문의가 없어요.'; return; }
+    box.innerHTML = r.list.map(function (x) {
+      return '<div class="ai"><div class="aih"><b>' + sjfE(x.kind || '문의') + '</b><span class="as ' + (x.answer ? 'done' : '') + '">' + sjfE(x.answer ? '답변 완료' : (x.status || '접수')) + '</span></div>' +
+        (x.q ? '<div class="aiq">' + sjfE(x.q) + '</div>' : '') + '<div class="ait">' + sjfE(x.text) + '</div>' +
+        (x.answer ? '<div class="aia"><b>답변</b> ' + sjfE(x.answer) + (x.answeredAt ? ' <span>' + sjfE(x.answeredAt) + '</span>' : '') + '</div>' : '') +
+        '<div class="aim">' + sjfE(x.id) + ' · ' + sjfE(x.at) + '</div></div>';
+    }).join('');
+  }).catch(function () { box.textContent = '연결이 안 돼요.'; });
+}
+
+/* ---------- 홈 화면에 추가 ---------- */
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); SJF_APP_INSTALL = e; sjfAppBar(); var h = document.querySelector('#sjf-gate .ginst'); if (h) sjfAppInstallHint(h); });
+function sjfAppInstall() { if (!SJF_APP_INSTALL) return; SJF_APP_INSTALL.prompt(); SJF_APP_INSTALL.userChoice.then(function () { SJF_APP_INSTALL = null; sjfAppBar(); }); }
+function sjfAppInstallHint(box) {
+  if (!box) return;
+  var standalone = window.matchMedia && matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (standalone) { box.innerHTML = ''; return; }
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  if (SJF_APP_INSTALL) { box.innerHTML = '<button class="gins">휴대폰 홈 화면에 앱으로 설치</button>'; box.querySelector('.gins').onclick = sjfAppInstall; }
+  else if (ios) box.innerHTML = '<div class="gtip"><b>아이폰</b> 사파리 아래 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있어요.</div>';
+  else if (/Android/.test(ua)) box.innerHTML = '<div class="gtip"><b>갤럭시</b> 크롬이나 삼성 인터넷 메뉴(⋮ 또는 ≡) → <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있어요.</div>';
+  else box.innerHTML = '';
+}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { }); });
+}
+
+function sjfAppCss() {
+  if (document.getElementById('sjf-app-css')) return;
+  var s = document.createElement('style'); s.id = 'sjf-app-css';
+  s.textContent =
+    '#sjf-gate{position:fixed;inset:0;z-index:2147483647;background:linear-gradient(160deg,#ecf2fe,#f4f5f6 60%);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto;font:15px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.2px;color:#1e2124}' +
+    '#sjf-gate *{box-sizing:border-box;font-family:inherit}' +
+    '#sjf-gate .gw{width:100%;max-width:380px;background:#fff;border:1px solid #e1e4e8;border-radius:20px;padding:28px 24px 20px;box-shadow:0 10px 30px rgba(37,110,244,.12)}' +
+    '#sjf-gate .gi{width:64px;height:64px;border-radius:16px;background:url(icon-192.png) center/cover,#256ef4;margin:0 auto 12px}' +
+    '#sjf-gate .gt{text-align:center;font-size:22px;font-weight:800}' +
+    '#sjf-gate .gs{text-align:center;color:#58616a;font-size:14px;margin-bottom:18px}' +
+    '#sjf-gate .gdemo{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:8px 10px;font-size:13px;margin-bottom:12px}' +
+    '#sjf-gate .gl{display:block;font-size:13px;font-weight:700;color:#33393f;margin:10px 0 4px}' +
+    '#sjf-gate select,#sjf-gate input{width:100%;height:46px;border:1px solid #cdd1d5;border-radius:10px;padding:0 12px;font-size:16px;background:#fff;color:#1e2124}' +
+    '#sjf-gate input{letter-spacing:6px;font-weight:700}' +
+    '#sjf-gate select:focus,#sjf-gate input:focus{outline:2px solid #256ef4;border-color:#256ef4}' +
+    '#sjf-gate .gb{width:100%;height:50px;margin-top:16px;border:0;border-radius:12px;background:#256ef4;color:#fff;font-size:16px;font-weight:800;cursor:pointer}#sjf-gate .gb:disabled{opacity:.6}' +
+    '#sjf-gate .gerr{min-height:20px;margin-top:8px;color:#d32f2f;font-size:13px;text-align:center}' +
+    '#sjf-gate .gn{font-size:12px;color:#8a949e;text-align:center;line-height:1.5}' +
+    '#sjf-gate .ginst{margin-top:12px}#sjf-gate .gtip{background:#f4f5f6;border-radius:10px;padding:8px 10px;font-size:12.5px;color:#33393f;line-height:1.5}' +
+    '#sjf-gate .gins{width:100%;height:42px;border:1px solid #256ef4;background:#fff;color:#256ef4;border-radius:10px;font-weight:700;cursor:pointer}' +
+    '#sjf-gate .gf{margin-top:16px;font-size:12px;color:#8a949e;text-align:center}#sjf-gate .gf a{color:#256ef4;text-decoration:none}' +
+    '#sjf-panel .appbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#58616a;margin:-8px 0 10px;padding:8px 12px;background:#fff;border:1px solid #e1e4e8;border-radius:12px}' +
+    '#sjf-panel .appbar .who{font-weight:700;color:#1e2124}#sjf-panel .appbar .st{color:#256ef4;font-weight:600}#sjf-panel .appbar .sp{flex:1}' +
+    '#sjf-panel .appbar button{border:1px solid #cdd1d5;background:#fff;border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer;color:#33393f}#sjf-panel .appbar .ab-ask{border-color:#256ef4;color:#256ef4;font-weight:700}' +
+    '#sjf-panel .appnote{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;font-size:13px;color:#78350f}' +
+    '#sjf-panel .fb .fbq{border:1px solid #fdba74;background:#fff;border-radius:8px;padding:3px 9px;font-size:12.5px;color:#9a3412;cursor:pointer;margin:0 4px;font-weight:700}' +
+    '#sjf-ask{position:fixed;inset:0;z-index:2147483647;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center;font:15px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.2px;color:#1e2124}' +
+    '#sjf-ask *{box-sizing:border-box;font-family:inherit}' +
+    '#sjf-ask .aw{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:16px 18px 24px}' +
+    '@media (min-width:640px){#sjf-ask{align-items:center}#sjf-ask .aw{border-radius:18px}}' +
+    '#sjf-ask .ah{display:flex;justify-content:space-between;align-items:center;font-size:18px}#sjf-ask .ax{border:0;background:#f4f5f6;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}' +
+    '#sjf-ask .at{display:flex;gap:6px;margin:10px 0 6px}#sjf-ask .at button{flex:1;border:1px solid #e1e4e8;background:#fff;border-radius:10px;padding:8px;font-size:14px;cursor:pointer;color:#58616a}#sjf-ask .at button.on{background:#256ef4;border-color:#256ef4;color:#fff;font-weight:700}' +
+    '#sjf-ask label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:#33393f}' +
+    '#sjf-ask select,#sjf-ask input,#sjf-ask textarea{width:100%;border:1px solid #cdd1d5;border-radius:10px;padding:10px 12px;font-size:15px;background:#fff;color:#1e2124}#sjf-ask textarea{min-height:110px;resize:vertical}' +
+    '#sjf-ask .asend{width:100%;height:48px;margin-top:12px;border:0;border-radius:12px;background:#256ef4;color:#fff;font-size:16px;font-weight:800;cursor:pointer}#sjf-ask .asend:disabled{opacity:.6}' +
+    '#sjf-ask .amsg{min-height:20px;margin-top:8px;font-size:13px;color:#0b50d0;text-align:center}#sjf-ask .anote{font-size:12px;color:#8a949e}' +
+    '#sjf-ask .ai{border:1px solid #e1e4e8;border-radius:12px;padding:10px 12px;margin:8px 0}#sjf-ask .aih{display:flex;justify-content:space-between;gap:8px;font-size:14px}' +
+    '#sjf-ask .as{font-size:12px;border-radius:999px;padding:1px 8px;background:#f4f5f6;color:#58616a}#sjf-ask .as.done{background:#e7f6ec;color:#1b7a3d;font-weight:700}' +
+    '#sjf-ask .aiq{font-size:12.5px;color:#58616a;margin-top:2px}#sjf-ask .ait{font-size:14px;margin-top:4px;white-space:pre-wrap}' +
+    '#sjf-ask .aia{margin-top:6px;padding:8px 10px;border-radius:8px;background:#ecf2fe;font-size:14px;white-space:pre-wrap}#sjf-ask .aia b{color:#0b50d0}#sjf-ask .aia span{font-size:12px;color:#8a949e}' +
+    '#sjf-ask .aim{font-size:11.5px;color:#8a949e;margin-top:4px}' +
+    '@media (pointer:coarse),(max-width:640px){#sjf-panel a.tel{display:inline-flex;align-items:center;gap:4px;padding:3px 11px 3px 9px;border-radius:999px;background:#e7f6ec;color:#1b7a3d!important;font-weight:700;text-decoration:none;white-space:nowrap}#sjf-panel a.tel::before{content:"";width:14px;height:14px;background:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27><path fill=%27%231b7a3d%27 d=%27M6.6 10.8a15.2 15.2 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z%27/></svg>") center/contain no-repeat}}' +
+    '#sjf-app-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;background:#1e2124;color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;z-index:2147483647;pointer-events:none;max-width:90vw}#sjf-app-toast.on{opacity:1;transform:translateX(-50%)}';
+  document.head.appendChild(s);
+}
+
+sjfAppStart();
+</script></body></html>
